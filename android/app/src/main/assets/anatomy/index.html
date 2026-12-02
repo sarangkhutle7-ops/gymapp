@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Apex Muscle 3D Anatomy</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #141926 0%, #0b0d12 75%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #f8fafc;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #canvas-container {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #hud-status {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .pill {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      padding: 4px 10px;
+      backdrop-filter: blur(4px);
+    }
+    #loading-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #0b0d12;
+      color: #e2e8f0;
+      font-size: 13px;
+      z-index: 10;
+      transition: opacity 0.25s ease;
+    }
+    #loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #error-banner {
+      display: none;
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(127, 29, 29, 0.92);
+      color: #fecaca;
+      font-size: 12px;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="hud-status">
+    <span id="view-badge" class="pill">FRONT VIEW</span>
+    <span id="selection-badge" class="pill">Tap any muscle to inspect</span>
+  </div>
+  <div id="loading-overlay">
+    <div id="loading-text">Loading 3D Muscular Model...</div>
+  </div>
+  <div id="error-banner"></div>
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>

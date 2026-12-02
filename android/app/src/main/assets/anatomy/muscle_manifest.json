@@ -1,0 +1,1671 @@
+{
+  "version": "1.1.0",
+  "glb_file": "human_muscles_draco.glb",
+  "mesh_count": 86,
+  "total_triangles": 179508,
+  "draco_compressed": true,
+  "intentional_overlaps": [
+    {
+      "groups": [
+        "abductors",
+        "glutes"
+      ],
+      "muscles": [
+        "gluteus medius",
+        "gluteus minimus"
+      ]
+    }
+  ],
+  "parent_groups": {
+    "chest": {
+      "name": "Chest",
+      "sub_muscles": [
+        "upper_chest",
+        "middle_chest",
+        "lower_chest"
+      ]
+    },
+    "back": {
+      "name": "Back",
+      "sub_muscles": [
+        "latissimus_dorsi",
+        "trapezius",
+        "rhomboids"
+      ]
+    },
+    "shoulders": {
+      "name": "Shoulders",
+      "sub_muscles": [
+        "anterior_deltoid",
+        "lateral_deltoid",
+        "posterior_deltoid"
+      ]
+    }
+  },
+  "leaf_groups": {
+    "upper_chest": {
+      "name": "Upper Chest",
+      "parent": "chest",
+      "bilateral": true,
+      "views": [
+        "anterior"
+      ]
+    },
+    "middle_chest": {
+      "name": "Middle Chest",
+      "parent": "chest",
+      "bilateral": true,
+      "views": [
+        "anterior"
+      ]
+    },
+    "lower_chest": {
+      "name": "Lower Chest",
+      "parent": "chest",
+      "bilateral": true,
+      "views": [
+        "anterior"
+      ]
+    },
+    "latissimus_dorsi": {
+      "name": "Latissimus Dorsi",
+      "parent": "back",
+      "bilateral": true,
+      "views": [
+        "posterior"
+      ]
+    },
+    "trapezius": {
+      "name": "Trapezius",
+      "parent": "back",
+      "bilateral": true,
+      "views": [
+        "posterior"
+      ]
+    },
+    "rhomboids": {
+      "name": "Rhomboids",
+      "parent": "back",
+      "bilateral": true,
+      "views": [
+        "posterior"
+      ]
+    },
+    "anterior_deltoid": {
+      "name": "Anterior Deltoid",
+      "parent": "shoulders",
+      "bilateral": true,
+      "views": [
+        "anterior"
+      ]
+    },
+    "lateral_deltoid": {
+      "name": "Lateral Deltoid",
+      "parent": "shoulders",
+      "bilateral": true,
+      "views": [
+        "anterior",
+        "posterior"
+      ]
+    },
+    "posterior_deltoid": {
+      "name": "Posterior Deltoid",
+      "parent": "shoulders",
+      "bilateral": true,
+      "views": [
+        "posterior"
+      ]
+    },
+    "biceps": {
+      "name": "Biceps Brachii",
+      "parent": null,
+      "bilateral": true,
+      "views": [
+        "anterior"
+      ]
+    },
+    "brachialis": {
+      "name": "Brachialis",
+      "parent": null,
+      "bilateral": true,
+      "views": [
+        "anterior"
+      ]
+    },
+    "triceps": {
+      "name": "Triceps Brachii",
+      "parent": null,
+      "bilateral": true,
+      "views": [
+        "posterior"
+      ]
+    },
+    "forearms": {
+      "name": "Forearms",
+      "parent": null,
+      "bilateral": true,
+      "views": [
+        "anterior",
+        "posterior"
+      ]
+    },
+    "abdominals": {
+      "name": "Abdominals",
+      "parent": null,
+      "bilateral": true,
+      "views": [
+        "anterior"
+      ]
+    },
+    "obliques": {
+      "name": "Obliques",
+      "parent": null,
+      "bilateral": true,
+      "views": [
+        "anterior",
+        "posterior"
+      ]
+    },
+    "quadriceps": {
+      "name": "Quadriceps",
+      "parent": null,
+      "bilateral": true,
+      "views": [
+        "anterior"
+      ]
+    },
+    "hamstrings": {
+      "name": "Hamstrings",
+      "parent": null,
+      "bilateral": true,
+      "views": [
+        "posterior"
+      ]
+    },
+    "glutes": {
+      "name": "Glutes",
+      "parent": null,
+      "bilateral": true,
+      "views": [
+        "posterior"
+      ]
+    },
+    "adductors": {
+      "name": "Adductors",
+      "parent": null,
+      "bilateral": true,
+      "views": [
+        "anterior"
+      ]
+    },
+    "abductors": {
+      "name": "Abductors",
+      "parent": null,
+      "bilateral": true,
+      "views": [
+        "anterior",
+        "posterior"
+      ]
+    },
+    "calves": {
+      "name": "Calves",
+      "parent": null,
+      "bilateral": true,
+      "views": [
+        "posterior"
+      ]
+    }
+  },
+  "meshes": [
+    {
+      "mesh_name": "(Abdominal part of pectoralis major muscle).l",
+      "side": "left",
+      "canonical_groups": [
+        "lower_chest"
+      ],
+      "parent_groups": [
+        "chest"
+      ],
+      "backend_muscle_slugs": [
+        "lower_chest_left"
+      ],
+      "sub_muscle_label": "Pectoralis Major (Abdominal)",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1330
+    },
+    {
+      "mesh_name": "(Abdominal part of pectoralis major muscle).r",
+      "side": "right",
+      "canonical_groups": [
+        "lower_chest"
+      ],
+      "parent_groups": [
+        "chest"
+      ],
+      "backend_muscle_slugs": [
+        "lower_chest_right"
+      ],
+      "sub_muscle_label": "Pectoralis Major (Abdominal)",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1330
+    },
+    {
+      "mesh_name": "Acromial part of deltoid muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "lateral_deltoid"
+      ],
+      "parent_groups": [
+        "shoulders"
+      ],
+      "backend_muscle_slugs": [
+        "lateral_deltoid_left"
+      ],
+      "sub_muscle_label": "Deltoid (Acromial)",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 1438
+    },
+    {
+      "mesh_name": "Acromial part of deltoid muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "lateral_deltoid"
+      ],
+      "parent_groups": [
+        "shoulders"
+      ],
+      "backend_muscle_slugs": [
+        "lateral_deltoid_right"
+      ],
+      "sub_muscle_label": "Deltoid (Acromial)",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 1438
+    },
+    {
+      "mesh_name": "Adductor brevis.l",
+      "side": "left",
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "adductors_left"
+      ],
+      "sub_muscle_label": "Adductor Brevis",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1324
+    },
+    {
+      "mesh_name": "Adductor brevis.r",
+      "side": "right",
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "adductors_right"
+      ],
+      "sub_muscle_label": "Adductor Brevis",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1324
+    },
+    {
+      "mesh_name": "Adductor longus.l",
+      "side": "left",
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "adductors_left"
+      ],
+      "sub_muscle_label": "Adductor Longus",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1802
+    },
+    {
+      "mesh_name": "Adductor longus.r",
+      "side": "right",
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "adductors_right"
+      ],
+      "sub_muscle_label": "Adductor Longus",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1802
+    },
+    {
+      "mesh_name": "Adductor magnus.l",
+      "side": "left",
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "adductors_left"
+      ],
+      "sub_muscle_label": "Adductor Magnus",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 2602
+    },
+    {
+      "mesh_name": "Adductor magnus.r",
+      "side": "right",
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "adductors_right"
+      ],
+      "sub_muscle_label": "Adductor Magnus",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 2602
+    },
+    {
+      "mesh_name": "Ascending part of trapezius muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "trapezius"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "backend_muscle_slugs": [
+        "trapezius_left"
+      ],
+      "sub_muscle_label": "Trapezius (Ascending)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Ascending part of trapezius muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "trapezius"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "backend_muscle_slugs": [
+        "trapezius_right"
+      ],
+      "sub_muscle_label": "Trapezius (Ascending)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Brachialis muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "brachialis"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "brachialis_left"
+      ],
+      "sub_muscle_label": "Brachialis",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1688
+    },
+    {
+      "mesh_name": "Brachialis muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "brachialis"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "brachialis_right"
+      ],
+      "sub_muscle_label": "Brachialis",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1688
+    },
+    {
+      "mesh_name": "Brachioradialis muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "forearms"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "forearms_left"
+      ],
+      "sub_muscle_label": "Brachioradialis",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 2324
+    },
+    {
+      "mesh_name": "Brachioradialis muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "forearms"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "forearms_right"
+      ],
+      "sub_muscle_label": "Brachioradialis",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 2324
+    },
+    {
+      "mesh_name": "Clavicular head of pectoralis major muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "upper_chest"
+      ],
+      "parent_groups": [
+        "chest"
+      ],
+      "backend_muscle_slugs": [
+        "upper_chest_left"
+      ],
+      "sub_muscle_label": "Pectoralis Major (Clavicular)",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 850
+    },
+    {
+      "mesh_name": "Clavicular head of pectoralis major muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "upper_chest"
+      ],
+      "parent_groups": [
+        "chest"
+      ],
+      "backend_muscle_slugs": [
+        "upper_chest_right"
+      ],
+      "sub_muscle_label": "Pectoralis Major (Clavicular)",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 850
+    },
+    {
+      "mesh_name": "Clavicular part of deltoid muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "anterior_deltoid"
+      ],
+      "parent_groups": [
+        "shoulders"
+      ],
+      "backend_muscle_slugs": [
+        "anterior_deltoid_left"
+      ],
+      "sub_muscle_label": "Deltoid (Clavicular)",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1408
+    },
+    {
+      "mesh_name": "Clavicular part of deltoid muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "anterior_deltoid"
+      ],
+      "parent_groups": [
+        "shoulders"
+      ],
+      "backend_muscle_slugs": [
+        "anterior_deltoid_right"
+      ],
+      "sub_muscle_label": "Deltoid (Clavicular)",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1408
+    },
+    {
+      "mesh_name": "Descending part of trapezius muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "trapezius"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "backend_muscle_slugs": [
+        "trapezius_left"
+      ],
+      "sub_muscle_label": "Trapezius (Descending)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2146
+    },
+    {
+      "mesh_name": "Descending part of trapezius muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "trapezius"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "backend_muscle_slugs": [
+        "trapezius_right"
+      ],
+      "sub_muscle_label": "Trapezius (Descending)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2146
+    },
+    {
+      "mesh_name": "Extensor digitorum.l",
+      "side": "left",
+      "canonical_groups": [
+        "forearms"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "forearms_left"
+      ],
+      "sub_muscle_label": "Extensor Digitorum",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Extensor digitorum.r",
+      "side": "right",
+      "canonical_groups": [
+        "forearms"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "forearms_right"
+      ],
+      "sub_muscle_label": "Extensor Digitorum",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "External abdominal oblique muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "obliques"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "obliques_left"
+      ],
+      "sub_muscle_label": "External Abdominal Oblique",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 4184
+    },
+    {
+      "mesh_name": "External abdominal oblique muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "obliques"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "obliques_right"
+      ],
+      "sub_muscle_label": "External Abdominal Oblique",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 4184
+    },
+    {
+      "mesh_name": "Flexor carpi radialis.l",
+      "side": "left",
+      "canonical_groups": [
+        "forearms"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "forearms_left"
+      ],
+      "sub_muscle_label": "Flexor Carpi Radialis",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 1324
+    },
+    {
+      "mesh_name": "Flexor carpi radialis.r",
+      "side": "right",
+      "canonical_groups": [
+        "forearms"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "forearms_right"
+      ],
+      "sub_muscle_label": "Flexor Carpi Radialis",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 1324
+    },
+    {
+      "mesh_name": "Gluteus maximus muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "glutes"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "glutes_left"
+      ],
+      "sub_muscle_label": "Gluteus Maximus",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1614
+    },
+    {
+      "mesh_name": "Gluteus maximus muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "glutes"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "glutes_right"
+      ],
+      "sub_muscle_label": "Gluteus Maximus",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1614
+    },
+    {
+      "mesh_name": "Gluteus medius muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "glutes",
+        "abductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "glutes_left",
+        "abductors_left"
+      ],
+      "sub_muscle_label": "Gluteus Medius",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Gluteus medius muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "glutes",
+        "abductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "glutes_right",
+        "abductors_right"
+      ],
+      "sub_muscle_label": "Gluteus Medius",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Gluteus minimus muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "glutes",
+        "abductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "glutes_left",
+        "abductors_left"
+      ],
+      "sub_muscle_label": "Gluteus Minimus",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 2117
+    },
+    {
+      "mesh_name": "Gluteus minimus muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "glutes",
+        "abductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "glutes_right",
+        "abductors_right"
+      ],
+      "sub_muscle_label": "Gluteus Minimus",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 2117
+    },
+    {
+      "mesh_name": "Gracilis muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "adductors_left"
+      ],
+      "sub_muscle_label": "Gracilis",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Gracilis muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "adductors_right"
+      ],
+      "sub_muscle_label": "Gracilis",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Internal abdominal oblique muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "obliques"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "obliques_left"
+      ],
+      "sub_muscle_label": "Internal Abdominal Oblique",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 4078
+    },
+    {
+      "mesh_name": "Internal abdominal oblique muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "obliques"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "obliques_right"
+      ],
+      "sub_muscle_label": "Internal Abdominal Oblique",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 4078
+    },
+    {
+      "mesh_name": "Lateral head of gastrocnemius.l",
+      "side": "left",
+      "canonical_groups": [
+        "calves"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "calves_left"
+      ],
+      "sub_muscle_label": "Gastrocnemius (Lateral Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Lateral head of gastrocnemius.r",
+      "side": "right",
+      "canonical_groups": [
+        "calves"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "calves_right"
+      ],
+      "sub_muscle_label": "Gastrocnemius (Lateral Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Lateral head of triceps brachii.l",
+      "side": "left",
+      "canonical_groups": [
+        "triceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "triceps_left"
+      ],
+      "sub_muscle_label": "Triceps Brachii (Lateral Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1760
+    },
+    {
+      "mesh_name": "Lateral head of triceps brachii.r",
+      "side": "right",
+      "canonical_groups": [
+        "triceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "triceps_right"
+      ],
+      "sub_muscle_label": "Triceps Brachii (Lateral Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1760
+    },
+    {
+      "mesh_name": "Latissimus dorsi muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "latissimus_dorsi"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "backend_muscle_slugs": [
+        "latissimus_dorsi_left"
+      ],
+      "sub_muscle_label": "Latissimus Dorsi",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 4572
+    },
+    {
+      "mesh_name": "Latissimus dorsi muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "latissimus_dorsi"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "backend_muscle_slugs": [
+        "latissimus_dorsi_right"
+      ],
+      "sub_muscle_label": "Latissimus Dorsi",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 4572
+    },
+    {
+      "mesh_name": "Long head of biceps brachii.l",
+      "side": "left",
+      "canonical_groups": [
+        "biceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "biceps_left"
+      ],
+      "sub_muscle_label": "Biceps Brachii (Long Head)",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1560
+    },
+    {
+      "mesh_name": "Long head of biceps brachii.r",
+      "side": "right",
+      "canonical_groups": [
+        "biceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "biceps_right"
+      ],
+      "sub_muscle_label": "Biceps Brachii (Long Head)",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1560
+    },
+    {
+      "mesh_name": "Long head of biceps femoris.l",
+      "side": "left",
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "hamstrings_left"
+      ],
+      "sub_muscle_label": "Biceps Femoris (Long Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2306
+    },
+    {
+      "mesh_name": "Long head of biceps femoris.r",
+      "side": "right",
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "hamstrings_right"
+      ],
+      "sub_muscle_label": "Biceps Femoris (Long Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2306
+    },
+    {
+      "mesh_name": "Long head of triceps brachii.l",
+      "side": "left",
+      "canonical_groups": [
+        "triceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "triceps_left"
+      ],
+      "sub_muscle_label": "Triceps Brachii (Long Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1918
+    },
+    {
+      "mesh_name": "Long head of triceps brachii.r",
+      "side": "right",
+      "canonical_groups": [
+        "triceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "triceps_right"
+      ],
+      "sub_muscle_label": "Triceps Brachii (Long Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1918
+    },
+    {
+      "mesh_name": "Medial head of gastrocnemius.l",
+      "side": "left",
+      "canonical_groups": [
+        "calves"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "calves_left"
+      ],
+      "sub_muscle_label": "Gastrocnemius (Medial Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2116
+    },
+    {
+      "mesh_name": "Medial head of gastrocnemius.r",
+      "side": "right",
+      "canonical_groups": [
+        "calves"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "calves_right"
+      ],
+      "sub_muscle_label": "Gastrocnemius (Medial Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2116
+    },
+    {
+      "mesh_name": "Medial head of triceps brachii.l",
+      "side": "left",
+      "canonical_groups": [
+        "triceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "triceps_left"
+      ],
+      "sub_muscle_label": "Triceps Brachii (Medial Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1324
+    },
+    {
+      "mesh_name": "Medial head of triceps brachii.r",
+      "side": "right",
+      "canonical_groups": [
+        "triceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "triceps_right"
+      ],
+      "sub_muscle_label": "Triceps Brachii (Medial Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1324
+    },
+    {
+      "mesh_name": "Rectus abdominis muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "abdominals"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "abdominals"
+      ],
+      "sub_muscle_label": "Rectus Abdominis",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 4366
+    },
+    {
+      "mesh_name": "Rectus abdominis muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "abdominals"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "abdominals"
+      ],
+      "sub_muscle_label": "Rectus Abdominis",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 4366
+    },
+    {
+      "mesh_name": "Rectus femoris muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "quadriceps_left"
+      ],
+      "sub_muscle_label": "Rectus Femoris",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 2628
+    },
+    {
+      "mesh_name": "Rectus femoris muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "quadriceps_right"
+      ],
+      "sub_muscle_label": "Rectus Femoris",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 2628
+    },
+    {
+      "mesh_name": "Rhomboid major muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "rhomboids"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "backend_muscle_slugs": [
+        "rhomboids_left"
+      ],
+      "sub_muscle_label": "Rhomboid Major",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Rhomboid major muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "rhomboids"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "backend_muscle_slugs": [
+        "rhomboids_right"
+      ],
+      "sub_muscle_label": "Rhomboid Major",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Rhomboid minor muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "rhomboids"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "backend_muscle_slugs": [
+        "rhomboids_left"
+      ],
+      "sub_muscle_label": "Rhomboid Minor",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1318
+    },
+    {
+      "mesh_name": "Rhomboid minor muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "rhomboids"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "backend_muscle_slugs": [
+        "rhomboids_right"
+      ],
+      "sub_muscle_label": "Rhomboid Minor",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1318
+    },
+    {
+      "mesh_name": "Scapular spinal part of deltoid muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "posterior_deltoid"
+      ],
+      "parent_groups": [
+        "shoulders"
+      ],
+      "backend_muscle_slugs": [
+        "posterior_deltoid_left"
+      ],
+      "sub_muscle_label": "Deltoid (Scapular Spinal)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Scapular spinal part of deltoid muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "posterior_deltoid"
+      ],
+      "parent_groups": [
+        "shoulders"
+      ],
+      "backend_muscle_slugs": [
+        "posterior_deltoid_right"
+      ],
+      "sub_muscle_label": "Deltoid (Scapular Spinal)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Semimembranosus muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "hamstrings_left"
+      ],
+      "sub_muscle_label": "Semimembranosus",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2363
+    },
+    {
+      "mesh_name": "Semimembranosus muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "hamstrings_right"
+      ],
+      "sub_muscle_label": "Semimembranosus",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2363
+    },
+    {
+      "mesh_name": "Semitendinosus muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "hamstrings_left"
+      ],
+      "sub_muscle_label": "Semitendinosus",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Semitendinosus muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "hamstrings_right"
+      ],
+      "sub_muscle_label": "Semitendinosus",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Short head of biceps brachii.l",
+      "side": "left",
+      "canonical_groups": [
+        "biceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "biceps_left"
+      ],
+      "sub_muscle_label": "Biceps Brachii (Short Head)",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1322
+    },
+    {
+      "mesh_name": "Short head of biceps brachii.r",
+      "side": "right",
+      "canonical_groups": [
+        "biceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "biceps_right"
+      ],
+      "sub_muscle_label": "Biceps Brachii (Short Head)",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1322
+    },
+    {
+      "mesh_name": "Short head of biceps femoris.l",
+      "side": "left",
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "hamstrings_left"
+      ],
+      "sub_muscle_label": "Biceps Femoris (Short Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1324
+    },
+    {
+      "mesh_name": "Short head of biceps femoris.r",
+      "side": "right",
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "hamstrings_right"
+      ],
+      "sub_muscle_label": "Biceps Femoris (Short Head)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1324
+    },
+    {
+      "mesh_name": "Soleus muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "calves"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "calves_left"
+      ],
+      "sub_muscle_label": "Soleus",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2152
+    },
+    {
+      "mesh_name": "Soleus muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "calves"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "calves_right"
+      ],
+      "sub_muscle_label": "Soleus",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 2152
+    },
+    {
+      "mesh_name": "Sternocostal head of pectoralis major muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "middle_chest"
+      ],
+      "parent_groups": [
+        "chest"
+      ],
+      "backend_muscle_slugs": [
+        "middle_chest_left"
+      ],
+      "sub_muscle_label": "Pectoralis Major (Sternocostal)",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1564
+    },
+    {
+      "mesh_name": "Sternocostal head of pectoralis major muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "middle_chest"
+      ],
+      "parent_groups": [
+        "chest"
+      ],
+      "backend_muscle_slugs": [
+        "middle_chest_right"
+      ],
+      "sub_muscle_label": "Pectoralis Major (Sternocostal)",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 1564
+    },
+    {
+      "mesh_name": "Tensor fasciae latae.l",
+      "side": "left",
+      "canonical_groups": [
+        "abductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "abductors_left"
+      ],
+      "sub_muscle_label": "Tensor Fasciae Latae",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 1324
+    },
+    {
+      "mesh_name": "Tensor fasciae latae.r",
+      "side": "right",
+      "canonical_groups": [
+        "abductors"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "abductors_right"
+      ],
+      "sub_muscle_label": "Tensor Fasciae Latae",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "triangles": 1324
+    },
+    {
+      "mesh_name": "Transverse part of trapezius muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "trapezius"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "backend_muscle_slugs": [
+        "trapezius_left"
+      ],
+      "sub_muscle_label": "Trapezius (Transverse)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1450
+    },
+    {
+      "mesh_name": "Transverse part of trapezius muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "trapezius"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "backend_muscle_slugs": [
+        "trapezius_right"
+      ],
+      "sub_muscle_label": "Trapezius (Transverse)",
+      "views": [
+        "posterior"
+      ],
+      "triangles": 1450
+    },
+    {
+      "mesh_name": "Vastus intermedius muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "quadriceps_left"
+      ],
+      "sub_muscle_label": "Vastus Intermedius",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Vastus intermedius muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "quadriceps_right"
+      ],
+      "sub_muscle_label": "Vastus Intermedius",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Vastus lateralis muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "quadriceps_left"
+      ],
+      "sub_muscle_label": "Vastus Lateralis",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 2974
+    },
+    {
+      "mesh_name": "Vastus lateralis muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "quadriceps_right"
+      ],
+      "sub_muscle_label": "Vastus Lateralis",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 2974
+    },
+    {
+      "mesh_name": "Vastus medialis muscle.l",
+      "side": "left",
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "quadriceps_left"
+      ],
+      "sub_muscle_label": "Vastus Medialis",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 2118
+    },
+    {
+      "mesh_name": "Vastus medialis muscle.r",
+      "side": "right",
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "backend_muscle_slugs": [
+        "quadriceps_right"
+      ],
+      "sub_muscle_label": "Vastus Medialis",
+      "views": [
+        "anterior"
+      ],
+      "triangles": 2118
+    }
+  ]
+}

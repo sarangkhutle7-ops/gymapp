@@ -1,0 +1,225 @@
+Total objects scanned in muscular root collections: 1494
+Valid muscular belly pool after exclusions: 462
+Unique mapped canonical meshes (L+R separated): 86
+Total raw polygons across mapped canonical meshes: 555,072
+Unmatched canonical leaf targets (0): []
+Ambiguous unmapped candidates (0): []
+Unexpected duplicate conflicts (0): []
+Contamination errors (0): []
+Excluded objects count: 1032
+
+=================================================================
+GROUP: upper_chest (parent=chest)
+NAME: Upper Chest
+MATCH COUNT: 2 (L=1, R=1, raw_polys=1,700)
+VIEWS: ['anterior']
+  - Clavicular head of pectoralis major muscle.l
+  - Clavicular head of pectoralis major muscle.r
+
+=================================================================
+GROUP: middle_chest (parent=chest)
+NAME: Middle Chest
+MATCH COUNT: 2 (L=1, R=1, raw_polys=6,434)
+VIEWS: ['anterior']
+  - Sternocostal head of pectoralis major muscle.l
+  - Sternocostal head of pectoralis major muscle.r
+
+=================================================================
+GROUP: lower_chest (parent=chest)
+NAME: Lower Chest
+MATCH COUNT: 2 (L=1, R=1, raw_polys=3,016)
+VIEWS: ['anterior']
+  - (Abdominal part of pectoralis major muscle).l
+  - (Abdominal part of pectoralis major muscle).r
+
+=================================================================
+GROUP: latissimus_dorsi (parent=back)
+NAME: Latissimus Dorsi
+MATCH COUNT: 2 (L=1, R=1, raw_polys=43,160)
+VIEWS: ['posterior']
+  - Latissimus dorsi muscle.l
+  - Latissimus dorsi muscle.r
+
+=================================================================
+GROUP: trapezius (parent=back)
+NAME: Trapezius
+MATCH COUNT: 6 (L=3, R=3, raw_polys=28,696)
+VIEWS: ['posterior']
+  - Ascending part of trapezius muscle.l
+  - Ascending part of trapezius muscle.r
+  - Descending part of trapezius muscle.l
+  - Descending part of trapezius muscle.r
+  - Transverse part of trapezius muscle.l
+  - Transverse part of trapezius muscle.r
+
+=================================================================
+GROUP: rhomboids (parent=back)
+NAME: Rhomboids
+MATCH COUNT: 4 (L=2, R=2, raw_polys=12,588)
+VIEWS: ['posterior']
+  - Rhomboid major muscle.l
+  - Rhomboid major muscle.r
+  - Rhomboid minor muscle.l
+  - Rhomboid minor muscle.r
+
+=================================================================
+GROUP: anterior_deltoid (parent=shoulders)
+NAME: Anterior Deltoid
+MATCH COUNT: 2 (L=1, R=1, raw_polys=5,804)
+VIEWS: ['anterior']
+  - Clavicular part of deltoid muscle.l
+  - Clavicular part of deltoid muscle.r
+
+=================================================================
+GROUP: lateral_deltoid (parent=shoulders)
+NAME: Lateral Deltoid
+MATCH COUNT: 2 (L=1, R=1, raw_polys=5,928)
+VIEWS: ['anterior', 'posterior']
+  - Acromial part of deltoid muscle.l
+  - Acromial part of deltoid muscle.r
+
+=================================================================
+GROUP: posterior_deltoid (parent=shoulders)
+NAME: Posterior Deltoid
+MATCH COUNT: 2 (L=1, R=1, raw_polys=8,756)
+VIEWS: ['posterior']
+  - Scapular spinal part of deltoid muscle.l
+  - Scapular spinal part of deltoid muscle.r
+
+=================================================================
+GROUP: biceps (parent=None)
+NAME: Biceps Brachii
+MATCH COUNT: 4 (L=2, R=2, raw_polys=11,828)
+VIEWS: ['anterior']
+  - Long head of biceps brachii.l
+  - Long head of biceps brachii.r
+  - Short head of biceps brachii.l
+  - Short head of biceps brachii.r
+
+=================================================================
+GROUP: brachialis (parent=None)
+NAME: Brachialis
+MATCH COUNT: 2 (L=1, R=1, raw_polys=6,956)
+VIEWS: ['anterior']
+  - Brachialis muscle.l
+  - Brachialis muscle.r
+
+=================================================================
+GROUP: triceps (parent=None)
+NAME: Triceps Brachii
+MATCH COUNT: 6 (L=3, R=3, raw_polys=20,528)
+VIEWS: ['posterior']
+  - Lateral head of triceps brachii.l
+  - Lateral head of triceps brachii.r
+  - Long head of triceps brachii.l
+  - Long head of triceps brachii.r
+  - Medial head of triceps brachii.l
+  - Medial head of triceps brachii.r
+
+=================================================================
+GROUP: forearms (parent=None)
+NAME: Forearms
+MATCH COUNT: 6 (L=3, R=3, raw_polys=30,776)
+VIEWS: ['anterior', 'posterior']
+  - Brachioradialis muscle.l
+  - Brachioradialis muscle.r
+  - Extensor digitorum.l
+  - Extensor digitorum.r
+  - Flexor carpi radialis.l
+  - Flexor carpi radialis.r
+
+=================================================================
+GROUP: abdominals (parent=None)
+NAME: Abdominals
+MATCH COUNT: 2 (L=1, R=1, raw_polys=41,208)
+VIEWS: ['anterior']
+  - Rectus abdominis muscle.l
+  - Rectus abdominis muscle.r
+
+=================================================================
+GROUP: obliques (parent=None)
+NAME: Obliques
+MATCH COUNT: 4 (L=2, R=2, raw_polys=116,982)
+VIEWS: ['anterior', 'posterior']
+  - External abdominal oblique muscle.l
+  - External abdominal oblique muscle.r
+  - Internal abdominal oblique muscle.l
+  - Internal abdominal oblique muscle.r
+
+=================================================================
+GROUP: quadriceps (parent=None)
+NAME: Quadriceps
+MATCH COUNT: 8 (L=4, R=4, raw_polys=60,512)
+VIEWS: ['anterior']
+  - Rectus femoris muscle.l
+  - Rectus femoris muscle.r
+  - Vastus intermedius muscle.l
+  - Vastus intermedius muscle.r
+  - Vastus lateralis muscle.l
+  - Vastus lateralis muscle.r
+  - Vastus medialis muscle.l
+  - Vastus medialis muscle.r
+
+=================================================================
+GROUP: hamstrings (parent=None)
+NAME: Hamstrings
+MATCH COUNT: 8 (L=4, R=4, raw_polys=42,984)
+VIEWS: ['posterior']
+  - Long head of biceps femoris.l
+  - Long head of biceps femoris.r
+  - Semimembranosus muscle.l
+  - Semimembranosus muscle.r
+  - Semitendinosus muscle.l
+  - Semitendinosus muscle.r
+  - Short head of biceps femoris.l
+  - Short head of biceps femoris.r
+
+=================================================================
+GROUP: glutes (parent=None)
+NAME: Glutes
+MATCH COUNT: 6 (L=3, R=3, raw_polys=29,504)
+VIEWS: ['posterior']
+  - Gluteus maximus muscle.l
+  - Gluteus maximus muscle.r
+  - Gluteus medius muscle.l
+  - Gluteus medius muscle.r
+  - Gluteus minimus muscle.l
+  - Gluteus minimus muscle.r
+
+=================================================================
+GROUP: adductors (parent=None)
+NAME: Adductors
+MATCH COUNT: 8 (L=4, R=4, raw_polys=37,700)
+VIEWS: ['anterior']
+  - Adductor brevis.l
+  - Adductor brevis.r
+  - Adductor longus.l
+  - Adductor longus.r
+  - Adductor magnus.l
+  - Adductor magnus.r
+  - Gracilis muscle.l
+  - Gracilis muscle.r
+
+=================================================================
+GROUP: abductors (parent=None)
+NAME: Abductors
+MATCH COUNT: 6 (L=3, R=3, raw_polys=26,576)
+VIEWS: ['anterior', 'posterior']
+  - Gluteus medius muscle.l
+  - Gluteus medius muscle.r
+  - Gluteus minimus muscle.l
+  - Gluteus minimus muscle.r
+  - Tensor fasciae latae.l
+  - Tensor fasciae latae.r
+
+=================================================================
+GROUP: calves (parent=None)
+NAME: Calves
+MATCH COUNT: 6 (L=3, R=3, raw_polys=36,288)
+VIEWS: ['posterior']
+  - Lateral head of gastrocnemius.l
+  - Lateral head of gastrocnemius.r
+  - Medial head of gastrocnemius.l
+  - Medial head of gastrocnemius.r
+  - Soleus muscle.l
+  - Soleus muscle.r

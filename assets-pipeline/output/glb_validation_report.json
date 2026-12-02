@@ -1,0 +1,406 @@
+{
+  "glb_file": "assets-pipeline\\output\\human_muscles_draco.glb",
+  "size_bytes": 785336,
+  "mesh_count": 86,
+  "total_triangles": 179500,
+  "max_triangle_budget": 250000,
+  "draco_compressed": true,
+  "leaf_targets_matched": 21,
+  "leaf_targets_total": 21,
+  "unmatched_targets": [],
+  "excluded_objects_in_glb": [],
+  "ambiguous_meshes": [],
+  "duplicate_conflicts": [],
+  "contamination_errors": [],
+  "intentional_glute_overlap_preserved": true,
+  "group_reports": [
+    {
+      "slug": "upper_chest",
+      "name": "Upper Chest",
+      "parent": "chest",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 1700,
+      "source_meshes": [
+        "Clavicular head of pectoralis major muscle.l",
+        "Clavicular head of pectoralis major muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "middle_chest",
+      "name": "Middle Chest",
+      "parent": "chest",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 3128,
+      "source_meshes": [
+        "Sternocostal head of pectoralis major muscle.l",
+        "Sternocostal head of pectoralis major muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "lower_chest",
+      "name": "Lower Chest",
+      "parent": "chest",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 2660,
+      "source_meshes": [
+        "(Abdominal part of pectoralis major muscle).l",
+        "(Abdominal part of pectoralis major muscle).r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "latissimus_dorsi",
+      "name": "Latissimus Dorsi",
+      "parent": "back",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 9144,
+      "source_meshes": [
+        "Latissimus dorsi muscle.l",
+        "Latissimus dorsi muscle.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "trapezius",
+      "name": "Trapezius",
+      "parent": "back",
+      "match_count": 6,
+      "left_count": 3,
+      "right_count": 3,
+      "polys": 11428,
+      "source_meshes": [
+        "Ascending part of trapezius muscle.l",
+        "Ascending part of trapezius muscle.r",
+        "Descending part of trapezius muscle.l",
+        "Descending part of trapezius muscle.r",
+        "Transverse part of trapezius muscle.l",
+        "Transverse part of trapezius muscle.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "rhomboids",
+      "name": "Rhomboids",
+      "parent": "back",
+      "match_count": 4,
+      "left_count": 2,
+      "right_count": 2,
+      "polys": 6872,
+      "source_meshes": [
+        "Rhomboid major muscle.l",
+        "Rhomboid major muscle.r",
+        "Rhomboid minor muscle.l",
+        "Rhomboid minor muscle.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "anterior_deltoid",
+      "name": "Anterior Deltoid",
+      "parent": "shoulders",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 2816,
+      "source_meshes": [
+        "Clavicular part of deltoid muscle.l",
+        "Clavicular part of deltoid muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "lateral_deltoid",
+      "name": "Lateral Deltoid",
+      "parent": "shoulders",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 2876,
+      "source_meshes": [
+        "Acromial part of deltoid muscle.l",
+        "Acromial part of deltoid muscle.r"
+      ],
+      "views": [
+        "anterior",
+        "posterior"
+      ]
+    },
+    {
+      "slug": "posterior_deltoid",
+      "name": "Posterior Deltoid",
+      "parent": "shoulders",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 4236,
+      "source_meshes": [
+        "Scapular spinal part of deltoid muscle.l",
+        "Scapular spinal part of deltoid muscle.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "biceps",
+      "name": "Biceps Brachii",
+      "parent": null,
+      "match_count": 4,
+      "left_count": 2,
+      "right_count": 2,
+      "polys": 5764,
+      "source_meshes": [
+        "Long head of biceps brachii.l",
+        "Long head of biceps brachii.r",
+        "Short head of biceps brachii.l",
+        "Short head of biceps brachii.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "brachialis",
+      "name": "Brachialis",
+      "parent": null,
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 3376,
+      "source_meshes": [
+        "Brachialis muscle.l",
+        "Brachialis muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "triceps",
+      "name": "Triceps Brachii",
+      "parent": null,
+      "match_count": 6,
+      "left_count": 3,
+      "right_count": 3,
+      "polys": 10004,
+      "source_meshes": [
+        "Lateral head of triceps brachii.l",
+        "Lateral head of triceps brachii.r",
+        "Long head of triceps brachii.l",
+        "Long head of triceps brachii.r",
+        "Medial head of triceps brachii.l",
+        "Medial head of triceps brachii.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "forearms",
+      "name": "Forearms",
+      "parent": null,
+      "match_count": 6,
+      "left_count": 3,
+      "right_count": 3,
+      "polys": 11532,
+      "source_meshes": [
+        "Brachioradialis muscle.l",
+        "Brachioradialis muscle.r",
+        "Extensor digitorum.l",
+        "Extensor digitorum.r",
+        "Flexor carpi radialis.l",
+        "Flexor carpi radialis.r"
+      ],
+      "views": [
+        "anterior",
+        "posterior"
+      ]
+    },
+    {
+      "slug": "abdominals",
+      "name": "Abdominals",
+      "parent": null,
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 8732,
+      "source_meshes": [
+        "Rectus abdominis muscle.l",
+        "Rectus abdominis muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "obliques",
+      "name": "Obliques",
+      "parent": null,
+      "match_count": 4,
+      "left_count": 2,
+      "right_count": 2,
+      "polys": 16524,
+      "source_meshes": [
+        "External abdominal oblique muscle.l",
+        "External abdominal oblique muscle.r",
+        "Internal abdominal oblique muscle.l",
+        "Internal abdominal oblique muscle.r"
+      ],
+      "views": [
+        "anterior",
+        "posterior"
+      ]
+    },
+    {
+      "slug": "quadriceps",
+      "name": "Quadriceps",
+      "parent": null,
+      "match_count": 8,
+      "left_count": 4,
+      "right_count": 4,
+      "polys": 19676,
+      "source_meshes": [
+        "Rectus femoris muscle.l",
+        "Rectus femoris muscle.r",
+        "Vastus intermedius muscle.l",
+        "Vastus intermedius muscle.r",
+        "Vastus lateralis muscle.l",
+        "Vastus lateralis muscle.r",
+        "Vastus medialis muscle.l",
+        "Vastus medialis muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "hamstrings",
+      "name": "Hamstrings",
+      "parent": null,
+      "match_count": 8,
+      "left_count": 4,
+      "right_count": 4,
+      "polys": 16222,
+      "source_meshes": [
+        "Long head of biceps femoris.l",
+        "Long head of biceps femoris.r",
+        "Semimembranosus muscle.l",
+        "Semimembranosus muscle.r",
+        "Semitendinosus muscle.l",
+        "Semitendinosus muscle.r",
+        "Short head of biceps femoris.l",
+        "Short head of biceps femoris.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "glutes",
+      "name": "Glutes",
+      "parent": null,
+      "match_count": 6,
+      "left_count": 3,
+      "right_count": 3,
+      "polys": 11698,
+      "source_meshes": [
+        "Gluteus maximus muscle.l",
+        "Gluteus maximus muscle.r",
+        "Gluteus medius muscle.l",
+        "Gluteus medius muscle.r",
+        "Gluteus minimus muscle.l",
+        "Gluteus minimus muscle.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "adductors",
+      "name": "Adductors",
+      "parent": null,
+      "match_count": 8,
+      "left_count": 4,
+      "right_count": 4,
+      "polys": 15692,
+      "source_meshes": [
+        "Adductor brevis.l",
+        "Adductor brevis.r",
+        "Adductor longus.l",
+        "Adductor longus.r",
+        "Adductor magnus.l",
+        "Adductor magnus.r",
+        "Gracilis muscle.l",
+        "Gracilis muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "abductors",
+      "name": "Abductors",
+      "parent": null,
+      "match_count": 6,
+      "left_count": 3,
+      "right_count": 3,
+      "polys": 11118,
+      "source_meshes": [
+        "Gluteus medius muscle.l",
+        "Gluteus medius muscle.r",
+        "Gluteus minimus muscle.l",
+        "Gluteus minimus muscle.r",
+        "Tensor fasciae latae.l",
+        "Tensor fasciae latae.r"
+      ],
+      "views": [
+        "anterior",
+        "posterior"
+      ]
+    },
+    {
+      "slug": "calves",
+      "name": "Calves",
+      "parent": null,
+      "match_count": 6,
+      "left_count": 3,
+      "right_count": 3,
+      "polys": 12772,
+      "source_meshes": [
+        "Lateral head of gastrocnemius.l",
+        "Lateral head of gastrocnemius.r",
+        "Medial head of gastrocnemius.l",
+        "Medial head of gastrocnemius.r",
+        "Soleus muscle.l",
+        "Soleus muscle.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    }
+  ]
+}

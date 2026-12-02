@@ -1,0 +1,2505 @@
+{
+  "total_scanned": 1494,
+  "total_included_muscular_pool": 462,
+  "unique_mapped_meshes_count": 86,
+  "total_raw_polys_unique": 555072,
+  "leaf_targets_matched": 21,
+  "leaf_targets_total": 21,
+  "unmatched_targets": [],
+  "ambiguous_meshes": [],
+  "duplicate_conflicts": [],
+  "contamination_errors": [],
+  "excluded_objects_count": 1032,
+  "group_reports": [
+    {
+      "slug": "upper_chest",
+      "name": "Upper Chest",
+      "parent": "chest",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 1700,
+      "source_meshes": [
+        "Clavicular head of pectoralis major muscle.l",
+        "Clavicular head of pectoralis major muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "middle_chest",
+      "name": "Middle Chest",
+      "parent": "chest",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 6434,
+      "source_meshes": [
+        "Sternocostal head of pectoralis major muscle.l",
+        "Sternocostal head of pectoralis major muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "lower_chest",
+      "name": "Lower Chest",
+      "parent": "chest",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 3016,
+      "source_meshes": [
+        "(Abdominal part of pectoralis major muscle).l",
+        "(Abdominal part of pectoralis major muscle).r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "latissimus_dorsi",
+      "name": "Latissimus Dorsi",
+      "parent": "back",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 43160,
+      "source_meshes": [
+        "Latissimus dorsi muscle.l",
+        "Latissimus dorsi muscle.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "trapezius",
+      "name": "Trapezius",
+      "parent": "back",
+      "match_count": 6,
+      "left_count": 3,
+      "right_count": 3,
+      "polys": 28696,
+      "source_meshes": [
+        "Ascending part of trapezius muscle.l",
+        "Ascending part of trapezius muscle.r",
+        "Descending part of trapezius muscle.l",
+        "Descending part of trapezius muscle.r",
+        "Transverse part of trapezius muscle.l",
+        "Transverse part of trapezius muscle.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "rhomboids",
+      "name": "Rhomboids",
+      "parent": "back",
+      "match_count": 4,
+      "left_count": 2,
+      "right_count": 2,
+      "polys": 12588,
+      "source_meshes": [
+        "Rhomboid major muscle.l",
+        "Rhomboid major muscle.r",
+        "Rhomboid minor muscle.l",
+        "Rhomboid minor muscle.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "anterior_deltoid",
+      "name": "Anterior Deltoid",
+      "parent": "shoulders",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 5804,
+      "source_meshes": [
+        "Clavicular part of deltoid muscle.l",
+        "Clavicular part of deltoid muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "lateral_deltoid",
+      "name": "Lateral Deltoid",
+      "parent": "shoulders",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 5928,
+      "source_meshes": [
+        "Acromial part of deltoid muscle.l",
+        "Acromial part of deltoid muscle.r"
+      ],
+      "views": [
+        "anterior",
+        "posterior"
+      ]
+    },
+    {
+      "slug": "posterior_deltoid",
+      "name": "Posterior Deltoid",
+      "parent": "shoulders",
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 8756,
+      "source_meshes": [
+        "Scapular spinal part of deltoid muscle.l",
+        "Scapular spinal part of deltoid muscle.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "biceps",
+      "name": "Biceps Brachii",
+      "parent": null,
+      "match_count": 4,
+      "left_count": 2,
+      "right_count": 2,
+      "polys": 11828,
+      "source_meshes": [
+        "Long head of biceps brachii.l",
+        "Long head of biceps brachii.r",
+        "Short head of biceps brachii.l",
+        "Short head of biceps brachii.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "brachialis",
+      "name": "Brachialis",
+      "parent": null,
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 6956,
+      "source_meshes": [
+        "Brachialis muscle.l",
+        "Brachialis muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "triceps",
+      "name": "Triceps Brachii",
+      "parent": null,
+      "match_count": 6,
+      "left_count": 3,
+      "right_count": 3,
+      "polys": 20528,
+      "source_meshes": [
+        "Lateral head of triceps brachii.l",
+        "Lateral head of triceps brachii.r",
+        "Long head of triceps brachii.l",
+        "Long head of triceps brachii.r",
+        "Medial head of triceps brachii.l",
+        "Medial head of triceps brachii.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "forearms",
+      "name": "Forearms",
+      "parent": null,
+      "match_count": 6,
+      "left_count": 3,
+      "right_count": 3,
+      "polys": 30776,
+      "source_meshes": [
+        "Brachioradialis muscle.l",
+        "Brachioradialis muscle.r",
+        "Extensor digitorum.l",
+        "Extensor digitorum.r",
+        "Flexor carpi radialis.l",
+        "Flexor carpi radialis.r"
+      ],
+      "views": [
+        "anterior",
+        "posterior"
+      ]
+    },
+    {
+      "slug": "abdominals",
+      "name": "Abdominals",
+      "parent": null,
+      "match_count": 2,
+      "left_count": 1,
+      "right_count": 1,
+      "polys": 41208,
+      "source_meshes": [
+        "Rectus abdominis muscle.l",
+        "Rectus abdominis muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "obliques",
+      "name": "Obliques",
+      "parent": null,
+      "match_count": 4,
+      "left_count": 2,
+      "right_count": 2,
+      "polys": 116982,
+      "source_meshes": [
+        "External abdominal oblique muscle.l",
+        "External abdominal oblique muscle.r",
+        "Internal abdominal oblique muscle.l",
+        "Internal abdominal oblique muscle.r"
+      ],
+      "views": [
+        "anterior",
+        "posterior"
+      ]
+    },
+    {
+      "slug": "quadriceps",
+      "name": "Quadriceps",
+      "parent": null,
+      "match_count": 8,
+      "left_count": 4,
+      "right_count": 4,
+      "polys": 60512,
+      "source_meshes": [
+        "Rectus femoris muscle.l",
+        "Rectus femoris muscle.r",
+        "Vastus intermedius muscle.l",
+        "Vastus intermedius muscle.r",
+        "Vastus lateralis muscle.l",
+        "Vastus lateralis muscle.r",
+        "Vastus medialis muscle.l",
+        "Vastus medialis muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "hamstrings",
+      "name": "Hamstrings",
+      "parent": null,
+      "match_count": 8,
+      "left_count": 4,
+      "right_count": 4,
+      "polys": 42984,
+      "source_meshes": [
+        "Long head of biceps femoris.l",
+        "Long head of biceps femoris.r",
+        "Semimembranosus muscle.l",
+        "Semimembranosus muscle.r",
+        "Semitendinosus muscle.l",
+        "Semitendinosus muscle.r",
+        "Short head of biceps femoris.l",
+        "Short head of biceps femoris.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "glutes",
+      "name": "Glutes",
+      "parent": null,
+      "match_count": 6,
+      "left_count": 3,
+      "right_count": 3,
+      "polys": 29504,
+      "source_meshes": [
+        "Gluteus maximus muscle.l",
+        "Gluteus maximus muscle.r",
+        "Gluteus medius muscle.l",
+        "Gluteus medius muscle.r",
+        "Gluteus minimus muscle.l",
+        "Gluteus minimus muscle.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    },
+    {
+      "slug": "adductors",
+      "name": "Adductors",
+      "parent": null,
+      "match_count": 8,
+      "left_count": 4,
+      "right_count": 4,
+      "polys": 37700,
+      "source_meshes": [
+        "Adductor brevis.l",
+        "Adductor brevis.r",
+        "Adductor longus.l",
+        "Adductor longus.r",
+        "Adductor magnus.l",
+        "Adductor magnus.r",
+        "Gracilis muscle.l",
+        "Gracilis muscle.r"
+      ],
+      "views": [
+        "anterior"
+      ]
+    },
+    {
+      "slug": "abductors",
+      "name": "Abductors",
+      "parent": null,
+      "match_count": 6,
+      "left_count": 3,
+      "right_count": 3,
+      "polys": 26576,
+      "source_meshes": [
+        "Gluteus medius muscle.l",
+        "Gluteus medius muscle.r",
+        "Gluteus minimus muscle.l",
+        "Gluteus minimus muscle.r",
+        "Tensor fasciae latae.l",
+        "Tensor fasciae latae.r"
+      ],
+      "views": [
+        "anterior",
+        "posterior"
+      ]
+    },
+    {
+      "slug": "calves",
+      "name": "Calves",
+      "parent": null,
+      "match_count": 6,
+      "left_count": 3,
+      "right_count": 3,
+      "polys": 36288,
+      "source_meshes": [
+        "Lateral head of gastrocnemius.l",
+        "Lateral head of gastrocnemius.r",
+        "Medial head of gastrocnemius.l",
+        "Medial head of gastrocnemius.r",
+        "Soleus muscle.l",
+        "Soleus muscle.r"
+      ],
+      "views": [
+        "posterior"
+      ]
+    }
+  ],
+  "mapped_objects": [
+    {
+      "mesh_name": "(Abdominal part of pectoralis major muscle).l",
+      "base_name": "(Abdominal part of pectoralis major muscle)",
+      "normalized_stem": "abdominal part of pectoralis major",
+      "side": "left",
+      "polys": 1508,
+      "canonical_groups": [
+        "lower_chest"
+      ],
+      "parent_groups": [
+        "chest"
+      ],
+      "sub_muscle_label": "Pectoralis Major (Abdominal)",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Lateral pectoral nerve",
+        "Muscles",
+        "Pectoralis major muscle",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "(Abdominal part of pectoralis major muscle).r",
+      "base_name": "(Abdominal part of pectoralis major muscle)",
+      "normalized_stem": "abdominal part of pectoralis major",
+      "side": "right",
+      "polys": 1508,
+      "canonical_groups": [
+        "lower_chest"
+      ],
+      "parent_groups": [
+        "chest"
+      ],
+      "sub_muscle_label": "Pectoralis Major (Abdominal)",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Lateral pectoral nerve",
+        "Muscles",
+        "Pectoralis major muscle",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Acromial part of deltoid muscle.l",
+      "base_name": "Acromial part of deltoid muscle",
+      "normalized_stem": "acromial part of deltoid",
+      "side": "left",
+      "polys": 2964,
+      "canonical_groups": [
+        "lateral_deltoid"
+      ],
+      "parent_groups": [
+        "shoulders"
+      ],
+      "sub_muscle_label": "Deltoid (Acromial)",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Axillary nerve",
+        "Deltoid muscle",
+        "Left upper limb",
+        "Muscles",
+        "Muscles of upper limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Acromial part of deltoid muscle.r",
+      "base_name": "Acromial part of deltoid muscle",
+      "normalized_stem": "acromial part of deltoid",
+      "side": "right",
+      "polys": 2964,
+      "canonical_groups": [
+        "lateral_deltoid"
+      ],
+      "parent_groups": [
+        "shoulders"
+      ],
+      "sub_muscle_label": "Deltoid (Acromial)",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Axillary nerve",
+        "Deltoid muscle",
+        "Muscles",
+        "Muscles of upper limb",
+        "Right upper limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Adductor brevis.l",
+      "base_name": "Adductor brevis",
+      "normalized_stem": "adductor brevis",
+      "side": "left",
+      "polys": 2132,
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Adductor Brevis",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Medial compartment of thigh",
+        "Muscles",
+        "Muscles of lower limb",
+        "Obturator nerve"
+      ]
+    },
+    {
+      "mesh_name": "Adductor brevis.r",
+      "base_name": "Adductor brevis",
+      "normalized_stem": "adductor brevis",
+      "side": "right",
+      "polys": 2132,
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Adductor Brevis",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Medial compartment of thigh",
+        "Muscles",
+        "Muscles of lower limb",
+        "Obturator nerve",
+        "Right lower limb"
+      ]
+    },
+    {
+      "mesh_name": "Adductor longus.l",
+      "base_name": "Adductor longus",
+      "normalized_stem": "adductor longus",
+      "side": "left",
+      "polys": 3714,
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Adductor Longus",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Medial compartment of thigh",
+        "Muscles",
+        "Muscles of lower limb",
+        "Obturator nerve"
+      ]
+    },
+    {
+      "mesh_name": "Adductor longus.r",
+      "base_name": "Adductor longus",
+      "normalized_stem": "adductor longus",
+      "side": "right",
+      "polys": 3714,
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Adductor Longus",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Medial compartment of thigh",
+        "Muscles",
+        "Muscles of lower limb",
+        "Obturator nerve",
+        "Right lower limb"
+      ]
+    },
+    {
+      "mesh_name": "Adductor magnus.l",
+      "base_name": "Adductor magnus",
+      "normalized_stem": "adductor magnus",
+      "side": "left",
+      "polys": 8192,
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Adductor Magnus",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Medial compartment of thigh",
+        "Muscles",
+        "Muscles of lower limb",
+        "Obturator nerve",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Adductor magnus.r",
+      "base_name": "Adductor magnus",
+      "normalized_stem": "adductor magnus",
+      "side": "right",
+      "polys": 8192,
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Adductor Magnus",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Medial compartment of thigh",
+        "Muscles",
+        "Muscles of lower limb",
+        "Obturator nerve",
+        "Right lower limb",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Ascending part of trapezius muscle.l",
+      "base_name": "Ascending part of trapezius muscle",
+      "normalized_stem": "ascending part of trapezius",
+      "side": "left",
+      "polys": 4596,
+      "canonical_groups": [
+        "trapezius"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "sub_muscle_label": "Trapezius (Ascending)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Accessory nerve (XI)",
+        "Back",
+        "Hypaxial muscles of back",
+        "Muscles",
+        "Neck",
+        "Superficial muscles",
+        "Trapezius muscle",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Ascending part of trapezius muscle.r",
+      "base_name": "Ascending part of trapezius muscle",
+      "normalized_stem": "ascending part of trapezius",
+      "side": "right",
+      "polys": 4596,
+      "canonical_groups": [
+        "trapezius"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "sub_muscle_label": "Trapezius (Ascending)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Accessory nerve (XI)",
+        "Back",
+        "Hypaxial muscles of back",
+        "Muscles",
+        "Neck",
+        "Superficial muscles",
+        "Trapezius muscle",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Brachialis muscle.l",
+      "base_name": "Brachialis muscle",
+      "normalized_stem": "brachialis",
+      "side": "left",
+      "polys": 3478,
+      "canonical_groups": [
+        "brachialis"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Brachialis",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of arm",
+        "Left upper limb",
+        "Muscles",
+        "Muscles of upper limb",
+        "Musculocutaneous nerve"
+      ]
+    },
+    {
+      "mesh_name": "Brachialis muscle.r",
+      "base_name": "Brachialis muscle",
+      "normalized_stem": "brachialis",
+      "side": "right",
+      "polys": 3478,
+      "canonical_groups": [
+        "brachialis"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Brachialis",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of arm",
+        "Muscles",
+        "Muscles of upper limb",
+        "Musculocutaneous nerve",
+        "Right upper limb"
+      ]
+    },
+    {
+      "mesh_name": "Brachioradialis muscle.l",
+      "base_name": "Brachioradialis muscle",
+      "normalized_stem": "brachioradialis",
+      "side": "left",
+      "polys": 7312,
+      "canonical_groups": [
+        "forearms"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Brachioradialis",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left upper limb",
+        "Muscles",
+        "Muscles of upper limb",
+        "Posterior compartment of forearm",
+        "Radial nerve",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Brachioradialis muscle.r",
+      "base_name": "Brachioradialis muscle",
+      "normalized_stem": "brachioradialis",
+      "side": "right",
+      "polys": 7312,
+      "canonical_groups": [
+        "forearms"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Brachioradialis",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of upper limb",
+        "Posterior compartment of forearm",
+        "Radial nerve",
+        "Right upper limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Clavicular head of pectoralis major muscle.l",
+      "base_name": "Clavicular head of pectoralis major muscle",
+      "normalized_stem": "clavicular head of pectoralis major",
+      "side": "left",
+      "polys": 850,
+      "canonical_groups": [
+        "upper_chest"
+      ],
+      "parent_groups": [
+        "chest"
+      ],
+      "sub_muscle_label": "Pectoralis Major (Clavicular)",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Lateral pectoral nerve",
+        "Muscles",
+        "Pectoralis major muscle",
+        "Superficial muscles",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Clavicular head of pectoralis major muscle.r",
+      "base_name": "Clavicular head of pectoralis major muscle",
+      "normalized_stem": "clavicular head of pectoralis major",
+      "side": "right",
+      "polys": 850,
+      "canonical_groups": [
+        "upper_chest"
+      ],
+      "parent_groups": [
+        "chest"
+      ],
+      "sub_muscle_label": "Pectoralis Major (Clavicular)",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Lateral pectoral nerve",
+        "Muscles",
+        "Pectoralis major muscle",
+        "Superficial muscles",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Clavicular part of deltoid muscle.l",
+      "base_name": "Clavicular part of deltoid muscle",
+      "normalized_stem": "clavicular part of deltoid",
+      "side": "left",
+      "polys": 2902,
+      "canonical_groups": [
+        "anterior_deltoid"
+      ],
+      "parent_groups": [
+        "shoulders"
+      ],
+      "sub_muscle_label": "Deltoid (Clavicular)",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Axillary nerve",
+        "Deltoid muscle",
+        "Left upper limb",
+        "Muscles",
+        "Muscles of upper limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Clavicular part of deltoid muscle.r",
+      "base_name": "Clavicular part of deltoid muscle",
+      "normalized_stem": "clavicular part of deltoid",
+      "side": "right",
+      "polys": 2902,
+      "canonical_groups": [
+        "anterior_deltoid"
+      ],
+      "parent_groups": [
+        "shoulders"
+      ],
+      "sub_muscle_label": "Deltoid (Clavicular)",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Axillary nerve",
+        "Deltoid muscle",
+        "Muscles",
+        "Muscles of upper limb",
+        "Right upper limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Descending part of trapezius muscle.l",
+      "base_name": "Descending part of trapezius muscle",
+      "normalized_stem": "descending part of trapezius",
+      "side": "left",
+      "polys": 6760,
+      "canonical_groups": [
+        "trapezius"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "sub_muscle_label": "Trapezius (Descending)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Accessory nerve (XI)",
+        "Back",
+        "Hypaxial muscles of back",
+        "Muscles",
+        "Superficial muscles",
+        "Trapezius muscle",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Descending part of trapezius muscle.r",
+      "base_name": "Descending part of trapezius muscle",
+      "normalized_stem": "descending part of trapezius",
+      "side": "right",
+      "polys": 6760,
+      "canonical_groups": [
+        "trapezius"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "sub_muscle_label": "Trapezius (Descending)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Accessory nerve (XI)",
+        "Back",
+        "Hypaxial muscles of back",
+        "Muscles",
+        "Superficial muscles",
+        "Trapezius muscle",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Extensor digitorum.l",
+      "base_name": "Extensor digitorum",
+      "normalized_stem": "extensor digitorum",
+      "side": "left",
+      "polys": 6410,
+      "canonical_groups": [
+        "forearms"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Extensor Digitorum",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left upper limb",
+        "Muscles",
+        "Muscles of upper limb",
+        "Posterior compartment of forearm",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Extensor digitorum.r",
+      "base_name": "Extensor digitorum",
+      "normalized_stem": "extensor digitorum",
+      "side": "right",
+      "polys": 6410,
+      "canonical_groups": [
+        "forearms"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Extensor Digitorum",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of upper limb",
+        "Posterior compartment of forearm",
+        "Right upper limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "External abdominal oblique muscle.l",
+      "base_name": "External abdominal oblique muscle",
+      "normalized_stem": "external abdominal oblique",
+      "side": "left",
+      "polys": 29622,
+      "canonical_groups": [
+        "obliques"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "External Abdominal Oblique",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Abdominal part of muscular system",
+        "Muscles",
+        "Muscles of abdomen",
+        "Superficial muscles",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "External abdominal oblique muscle.r",
+      "base_name": "External abdominal oblique muscle",
+      "normalized_stem": "external abdominal oblique",
+      "side": "right",
+      "polys": 29622,
+      "canonical_groups": [
+        "obliques"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "External Abdominal Oblique",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Abdominal part of muscular system",
+        "Muscles",
+        "Muscles of abdomen",
+        "Superficial muscles",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Flexor carpi radialis.l",
+      "base_name": "Flexor carpi radialis",
+      "normalized_stem": "flexor carpi radialis",
+      "side": "left",
+      "polys": 1666,
+      "canonical_groups": [
+        "forearms"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Flexor Carpi Radialis",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of forearm",
+        "Left upper limb",
+        "Median nerve",
+        "Muscles",
+        "Muscles of upper limb"
+      ]
+    },
+    {
+      "mesh_name": "Flexor carpi radialis.r",
+      "base_name": "Flexor carpi radialis",
+      "normalized_stem": "flexor carpi radialis",
+      "side": "right",
+      "polys": 1666,
+      "canonical_groups": [
+        "forearms"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Flexor Carpi Radialis",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of forearm",
+        "Median nerve",
+        "Muscles",
+        "Muscles of upper limb",
+        "Right upper limb"
+      ]
+    },
+    {
+      "mesh_name": "Gluteus maximus muscle.l",
+      "base_name": "Gluteus maximus muscle",
+      "normalized_stem": "gluteus maximus",
+      "side": "left",
+      "polys": 3326,
+      "canonical_groups": [
+        "glutes"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Gluteus Maximus",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Superficial gluteal muscles",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Gluteus maximus muscle.r",
+      "base_name": "Gluteus maximus muscle",
+      "normalized_stem": "gluteus maximus",
+      "side": "right",
+      "polys": 3326,
+      "canonical_groups": [
+        "glutes"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Gluteus Maximus",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of lower limb",
+        "Right lower limb",
+        "Superficial gluteal muscles",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Gluteus medius muscle.l",
+      "base_name": "Gluteus medius muscle",
+      "normalized_stem": "gluteus medius",
+      "side": "left",
+      "polys": 5176,
+      "canonical_groups": [
+        "glutes",
+        "abductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Gluteus Medius",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Superficial gluteal muscles"
+      ]
+    },
+    {
+      "mesh_name": "Gluteus medius muscle.r",
+      "base_name": "Gluteus medius muscle",
+      "normalized_stem": "gluteus medius",
+      "side": "right",
+      "polys": 5176,
+      "canonical_groups": [
+        "glutes",
+        "abductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Gluteus Medius",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of lower limb",
+        "Right lower limb",
+        "Superficial gluteal muscles"
+      ]
+    },
+    {
+      "mesh_name": "Gluteus minimus muscle.l",
+      "base_name": "Gluteus minimus muscle",
+      "normalized_stem": "gluteus minimus",
+      "side": "left",
+      "polys": 6250,
+      "canonical_groups": [
+        "glutes",
+        "abductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Gluteus Minimus",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Superficial gluteal muscles"
+      ]
+    },
+    {
+      "mesh_name": "Gluteus minimus muscle.r",
+      "base_name": "Gluteus minimus muscle",
+      "normalized_stem": "gluteus minimus",
+      "side": "right",
+      "polys": 6250,
+      "canonical_groups": [
+        "glutes",
+        "abductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Gluteus Minimus",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of lower limb",
+        "Right lower limb",
+        "Superficial gluteal muscles"
+      ]
+    },
+    {
+      "mesh_name": "Gracilis muscle.l",
+      "base_name": "Gracilis muscle",
+      "normalized_stem": "gracilis",
+      "side": "left",
+      "polys": 4812,
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Gracilis",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Obturator nerve",
+        "Posterior compartment of thigh"
+      ]
+    },
+    {
+      "mesh_name": "Gracilis muscle.r",
+      "base_name": "Gracilis muscle",
+      "normalized_stem": "gracilis",
+      "side": "right",
+      "polys": 4812,
+      "canonical_groups": [
+        "adductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Gracilis",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Medial compartment of thigh",
+        "Muscles",
+        "Muscles of lower limb",
+        "Obturator nerve",
+        "Right lower limb"
+      ]
+    },
+    {
+      "mesh_name": "Internal abdominal oblique muscle.l",
+      "base_name": "Internal abdominal oblique muscle",
+      "normalized_stem": "internal abdominal oblique",
+      "side": "left",
+      "polys": 28869,
+      "canonical_groups": [
+        "obliques"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Internal Abdominal Oblique",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Abdominal part of muscular system",
+        "Muscles",
+        "Muscles of abdomen",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Internal abdominal oblique muscle.r",
+      "base_name": "Internal abdominal oblique muscle",
+      "normalized_stem": "internal abdominal oblique",
+      "side": "right",
+      "polys": 28869,
+      "canonical_groups": [
+        "obliques"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Internal Abdominal Oblique",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Abdominal part of muscular system",
+        "Muscles",
+        "Muscles of abdomen",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Lateral head of gastrocnemius.l",
+      "base_name": "Lateral head of gastrocnemius",
+      "normalized_stem": "lateral head of gastrocnemius",
+      "side": "left",
+      "polys": 4908,
+      "canonical_groups": [
+        "calves"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Gastrocnemius (Lateral Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of leg",
+        "Sciatic nerve",
+        "Superficial muscles",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Lateral head of gastrocnemius.r",
+      "base_name": "Lateral head of gastrocnemius",
+      "normalized_stem": "lateral head of gastrocnemius",
+      "side": "right",
+      "polys": 4908,
+      "canonical_groups": [
+        "calves"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Gastrocnemius (Lateral Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of leg",
+        "Right lower limb",
+        "Sciatic nerve",
+        "Superficial muscles",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Lateral head of triceps brachii.l",
+      "base_name": "Lateral head of triceps brachii",
+      "normalized_stem": "lateral head of triceps brachii",
+      "side": "left",
+      "polys": 3628,
+      "canonical_groups": [
+        "triceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Triceps Brachii (Lateral Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left upper limb",
+        "Muscles",
+        "Muscles of upper limb",
+        "Posterior compartment of arm",
+        "Radial nerve",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Lateral head of triceps brachii.r",
+      "base_name": "Lateral head of triceps brachii",
+      "normalized_stem": "lateral head of triceps brachii",
+      "side": "right",
+      "polys": 3628,
+      "canonical_groups": [
+        "triceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Triceps Brachii (Lateral Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of upper limb",
+        "Posterior compartment of arm",
+        "Radial nerve",
+        "Right upper limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Latissimus dorsi muscle.l",
+      "base_name": "Latissimus dorsi muscle",
+      "normalized_stem": "latissimus dorsi",
+      "side": "left",
+      "polys": 21580,
+      "canonical_groups": [
+        "latissimus_dorsi"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "sub_muscle_label": "Latissimus Dorsi",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Back",
+        "Hypaxial muscles of back",
+        "Muscles",
+        "Superficial muscles",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Latissimus dorsi muscle.r",
+      "base_name": "Latissimus dorsi muscle",
+      "normalized_stem": "latissimus dorsi",
+      "side": "right",
+      "polys": 21580,
+      "canonical_groups": [
+        "latissimus_dorsi"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "sub_muscle_label": "Latissimus Dorsi",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Back",
+        "Hypaxial muscles of back",
+        "Muscles",
+        "Superficial muscles",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Long head of biceps brachii.l",
+      "base_name": "Long head of biceps brachii",
+      "normalized_stem": "long head of biceps brachii",
+      "side": "left",
+      "polys": 3218,
+      "canonical_groups": [
+        "biceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Biceps Brachii (Long Head)",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of arm",
+        "Left upper limb",
+        "Muscles",
+        "Muscles of upper limb",
+        "Musculocutaneous nerve",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Long head of biceps brachii.r",
+      "base_name": "Long head of biceps brachii",
+      "normalized_stem": "long head of biceps brachii",
+      "side": "right",
+      "polys": 3218,
+      "canonical_groups": [
+        "biceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Biceps Brachii (Long Head)",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of arm",
+        "Muscles",
+        "Muscles of upper limb",
+        "Musculocutaneous nerve",
+        "Right upper limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Long head of biceps femoris.l",
+      "base_name": "Long head of biceps femoris",
+      "normalized_stem": "long head of biceps femoris",
+      "side": "left",
+      "polys": 7258,
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Biceps Femoris (Long Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Common fibular nerve",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of thigh",
+        "Sciatic nerve",
+        "Superficial muscles",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Long head of biceps femoris.r",
+      "base_name": "Long head of biceps femoris",
+      "normalized_stem": "long head of biceps femoris",
+      "side": "right",
+      "polys": 7258,
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Biceps Femoris (Long Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Common fibular nerve",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of thigh",
+        "Right lower limb",
+        "Sciatic nerve",
+        "Superficial muscles",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Long head of triceps brachii.l",
+      "base_name": "Long head of triceps brachii",
+      "normalized_stem": "long head of triceps brachii",
+      "side": "left",
+      "polys": 3950,
+      "canonical_groups": [
+        "triceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Triceps Brachii (Long Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left upper limb",
+        "Muscles",
+        "Muscles of upper limb",
+        "Posterior compartment of arm",
+        "Radial nerve",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Long head of triceps brachii.r",
+      "base_name": "Long head of triceps brachii",
+      "normalized_stem": "long head of triceps brachii",
+      "side": "right",
+      "polys": 3950,
+      "canonical_groups": [
+        "triceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Triceps Brachii (Long Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of upper limb",
+        "Posterior compartment of arm",
+        "Radial nerve",
+        "Right upper limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Medial head of gastrocnemius.l",
+      "base_name": "Medial head of gastrocnemius",
+      "normalized_stem": "medial head of gastrocnemius",
+      "side": "left",
+      "polys": 6462,
+      "canonical_groups": [
+        "calves"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Gastrocnemius (Medial Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of leg",
+        "Sciatic nerve",
+        "Superficial muscles",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Medial head of gastrocnemius.r",
+      "base_name": "Medial head of gastrocnemius",
+      "normalized_stem": "medial head of gastrocnemius",
+      "side": "right",
+      "polys": 6462,
+      "canonical_groups": [
+        "calves"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Gastrocnemius (Medial Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of leg",
+        "Right lower limb",
+        "Sciatic nerve",
+        "Superficial muscles",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Medial head of triceps brachii.l",
+      "base_name": "Medial head of triceps brachii",
+      "normalized_stem": "medial head of triceps brachii",
+      "side": "left",
+      "polys": 2686,
+      "canonical_groups": [
+        "triceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Triceps Brachii (Medial Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left upper limb",
+        "Muscles",
+        "Muscles of upper limb",
+        "Posterior compartment of arm",
+        "Radial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Medial head of triceps brachii.r",
+      "base_name": "Medial head of triceps brachii",
+      "normalized_stem": "medial head of triceps brachii",
+      "side": "right",
+      "polys": 2686,
+      "canonical_groups": [
+        "triceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Triceps Brachii (Medial Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of upper limb",
+        "Posterior compartment of arm",
+        "Radial nerve",
+        "Right upper limb"
+      ]
+    },
+    {
+      "mesh_name": "Rectus abdominis muscle.l",
+      "base_name": "Rectus abdominis muscle",
+      "normalized_stem": "rectus abdominis",
+      "side": "left",
+      "polys": 20604,
+      "canonical_groups": [
+        "abdominals"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Rectus Abdominis",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Abdominal part of muscular system",
+        "Muscles",
+        "Muscles of abdomen",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Rectus abdominis muscle.r",
+      "base_name": "Rectus abdominis muscle",
+      "normalized_stem": "rectus abdominis",
+      "side": "right",
+      "polys": 20604,
+      "canonical_groups": [
+        "abdominals"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Rectus Abdominis",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Abdominal part of muscular system",
+        "Muscles",
+        "Muscles of abdomen",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Rectus femoris muscle.l",
+      "base_name": "Rectus femoris muscle",
+      "normalized_stem": "rectus femoris",
+      "side": "left",
+      "polys": 8276,
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Rectus Femoris",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of thigh",
+        "Femoral nerve",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Rectus femoris muscle.r",
+      "base_name": "Rectus femoris muscle",
+      "normalized_stem": "rectus femoris",
+      "side": "right",
+      "polys": 8276,
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Rectus Femoris",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of thigh",
+        "Femoral nerve",
+        "Muscles",
+        "Muscles of lower limb",
+        "Right lower limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Rhomboid major muscle.l",
+      "base_name": "Rhomboid major muscle",
+      "normalized_stem": "rhomboid major",
+      "side": "left",
+      "polys": 4800,
+      "canonical_groups": [
+        "rhomboids"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "sub_muscle_label": "Rhomboid Major",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Back",
+        "Dorsal scapular nerve",
+        "Hypaxial muscles of back",
+        "Muscles",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Rhomboid major muscle.r",
+      "base_name": "Rhomboid major muscle",
+      "normalized_stem": "rhomboid major",
+      "side": "right",
+      "polys": 4800,
+      "canonical_groups": [
+        "rhomboids"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "sub_muscle_label": "Rhomboid Major",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Back",
+        "Dorsal scapular nerve",
+        "Hypaxial muscles of back",
+        "Muscles",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Rhomboid minor muscle.l",
+      "base_name": "Rhomboid minor muscle",
+      "normalized_stem": "rhomboid minor",
+      "side": "left",
+      "polys": 1494,
+      "canonical_groups": [
+        "rhomboids"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "sub_muscle_label": "Rhomboid Minor",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Back",
+        "Dorsal scapular nerve",
+        "Hypaxial muscles of back",
+        "Muscles",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Rhomboid minor muscle.r",
+      "base_name": "Rhomboid minor muscle",
+      "normalized_stem": "rhomboid minor",
+      "side": "right",
+      "polys": 1494,
+      "canonical_groups": [
+        "rhomboids"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "sub_muscle_label": "Rhomboid Minor",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Back",
+        "Dorsal scapular nerve",
+        "Hypaxial muscles of back",
+        "Muscles",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Scapular spinal part of deltoid muscle.l",
+      "base_name": "Scapular spinal part of deltoid muscle",
+      "normalized_stem": "scapular spinal part of deltoid",
+      "side": "left",
+      "polys": 4378,
+      "canonical_groups": [
+        "posterior_deltoid"
+      ],
+      "parent_groups": [
+        "shoulders"
+      ],
+      "sub_muscle_label": "Deltoid (Scapular Spinal)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Axillary nerve",
+        "Deltoid muscle",
+        "Left upper limb",
+        "Muscles",
+        "Muscles of upper limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Scapular spinal part of deltoid muscle.r",
+      "base_name": "Scapular spinal part of deltoid muscle",
+      "normalized_stem": "scapular spinal part of deltoid",
+      "side": "right",
+      "polys": 4378,
+      "canonical_groups": [
+        "posterior_deltoid"
+      ],
+      "parent_groups": [
+        "shoulders"
+      ],
+      "sub_muscle_label": "Deltoid (Scapular Spinal)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Axillary nerve",
+        "Deltoid muscle",
+        "Muscles",
+        "Muscles of upper limb",
+        "Right upper limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Semimembranosus muscle.l",
+      "base_name": "Semimembranosus muscle",
+      "normalized_stem": "semimembranosus",
+      "side": "left",
+      "polys": 7442,
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Semimembranosus",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of thigh",
+        "Sciatic nerve",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Semimembranosus muscle.r",
+      "base_name": "Semimembranosus muscle",
+      "normalized_stem": "semimembranosus",
+      "side": "right",
+      "polys": 7442,
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Semimembranosus",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of thigh",
+        "Right lower limb",
+        "Sciatic nerve",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Semitendinosus muscle.l",
+      "base_name": "Semitendinosus muscle",
+      "normalized_stem": "semitendinosus",
+      "side": "left",
+      "polys": 4316,
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Semitendinosus",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of thigh",
+        "Sciatic nerve",
+        "Superficial muscles",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Semitendinosus muscle.r",
+      "base_name": "Semitendinosus muscle",
+      "normalized_stem": "semitendinosus",
+      "side": "right",
+      "polys": 4316,
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Semitendinosus",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of thigh",
+        "Right lower limb",
+        "Sciatic nerve",
+        "Superficial muscles",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Short head of biceps brachii.l",
+      "base_name": "Short head of biceps brachii",
+      "normalized_stem": "short head of biceps brachii",
+      "side": "left",
+      "polys": 2696,
+      "canonical_groups": [
+        "biceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Biceps Brachii (Short Head)",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of arm",
+        "Left upper limb",
+        "Muscles",
+        "Muscles of upper limb",
+        "Musculocutaneous nerve",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Short head of biceps brachii.r",
+      "base_name": "Short head of biceps brachii",
+      "normalized_stem": "short head of biceps brachii",
+      "side": "right",
+      "polys": 2696,
+      "canonical_groups": [
+        "biceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Biceps Brachii (Short Head)",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of arm",
+        "Muscles",
+        "Muscles of upper limb",
+        "Musculocutaneous nerve",
+        "Right upper limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Short head of biceps femoris.l",
+      "base_name": "Short head of biceps femoris",
+      "normalized_stem": "short head of biceps femoris",
+      "side": "left",
+      "polys": 2476,
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Biceps Femoris (Short Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Common fibular nerve",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of thigh",
+        "Sciatic nerve",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Short head of biceps femoris.r",
+      "base_name": "Short head of biceps femoris",
+      "normalized_stem": "short head of biceps femoris",
+      "side": "right",
+      "polys": 2476,
+      "canonical_groups": [
+        "hamstrings"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Biceps Femoris (Short Head)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Common fibular nerve",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of thigh",
+        "Right lower limb",
+        "Sciatic nerve",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Soleus muscle.l",
+      "base_name": "Soleus muscle",
+      "normalized_stem": "soleus",
+      "side": "left",
+      "polys": 6774,
+      "canonical_groups": [
+        "calves"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Soleus",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of leg",
+        "Sciatic nerve",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Soleus muscle.r",
+      "base_name": "Soleus muscle",
+      "normalized_stem": "soleus",
+      "side": "right",
+      "polys": 6774,
+      "canonical_groups": [
+        "calves"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Soleus",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of lower limb",
+        "Posterior compartment of leg",
+        "Right lower limb",
+        "Sciatic nerve",
+        "Tibial nerve"
+      ]
+    },
+    {
+      "mesh_name": "Sternocostal head of pectoralis major muscle.l",
+      "base_name": "Sternocostal head of pectoralis major muscle",
+      "normalized_stem": "sternocostal head of pectoralis major",
+      "side": "left",
+      "polys": 3217,
+      "canonical_groups": [
+        "middle_chest"
+      ],
+      "parent_groups": [
+        "chest"
+      ],
+      "sub_muscle_label": "Pectoralis Major (Sternocostal)",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Lateral pectoral nerve",
+        "Muscles",
+        "Pectoralis major muscle",
+        "Superficial muscles",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Sternocostal head of pectoralis major muscle.r",
+      "base_name": "Sternocostal head of pectoralis major muscle",
+      "normalized_stem": "sternocostal head of pectoralis major",
+      "side": "right",
+      "polys": 3217,
+      "canonical_groups": [
+        "middle_chest"
+      ],
+      "parent_groups": [
+        "chest"
+      ],
+      "sub_muscle_label": "Pectoralis Major (Sternocostal)",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Lateral pectoral nerve",
+        "Muscles",
+        "Pectoralis major muscle",
+        "Superficial muscles",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Tensor fasciae latae.l",
+      "base_name": "Tensor fasciae latae",
+      "normalized_stem": "tensor fasciae latae",
+      "side": "left",
+      "polys": 1862,
+      "canonical_groups": [
+        "abductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Tensor Fasciae Latae",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Superficial gluteal muscles"
+      ]
+    },
+    {
+      "mesh_name": "Tensor fasciae latae.r",
+      "base_name": "Tensor fasciae latae",
+      "normalized_stem": "tensor fasciae latae",
+      "side": "right",
+      "polys": 1862,
+      "canonical_groups": [
+        "abductors"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Tensor Fasciae Latae",
+      "views": [
+        "anterior",
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Muscles",
+        "Muscles of lower limb",
+        "Right lower limb",
+        "Superficial gluteal muscles"
+      ]
+    },
+    {
+      "mesh_name": "Transverse part of trapezius muscle.l",
+      "base_name": "Transverse part of trapezius muscle",
+      "normalized_stem": "transverse part of trapezius",
+      "side": "left",
+      "polys": 2992,
+      "canonical_groups": [
+        "trapezius"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "sub_muscle_label": "Trapezius (Transverse)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Accessory nerve (XI)",
+        "Back",
+        "Hypaxial muscles of back",
+        "Muscles",
+        "Superficial muscles",
+        "Trapezius muscle",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Transverse part of trapezius muscle.r",
+      "base_name": "Transverse part of trapezius muscle",
+      "normalized_stem": "transverse part of trapezius",
+      "side": "right",
+      "polys": 2992,
+      "canonical_groups": [
+        "trapezius"
+      ],
+      "parent_groups": [
+        "back"
+      ],
+      "sub_muscle_label": "Trapezius (Transverse)",
+      "views": [
+        "posterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Accessory nerve (XI)",
+        "Back",
+        "Hypaxial muscles of back",
+        "Muscles",
+        "Superficial muscles",
+        "Trapezius muscle",
+        "Trunk"
+      ]
+    },
+    {
+      "mesh_name": "Vastus intermedius muscle.l",
+      "base_name": "Vastus intermedius muscle",
+      "normalized_stem": "vastus intermedius",
+      "side": "left",
+      "polys": 6164,
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Vastus Intermedius",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of thigh",
+        "Femoral nerve",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb"
+      ]
+    },
+    {
+      "mesh_name": "Vastus intermedius muscle.r",
+      "base_name": "Vastus intermedius muscle",
+      "normalized_stem": "vastus intermedius",
+      "side": "right",
+      "polys": 6164,
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Vastus Intermedius",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of thigh",
+        "Femoral nerve",
+        "Muscles",
+        "Muscles of lower limb",
+        "Right lower limb"
+      ]
+    },
+    {
+      "mesh_name": "Vastus lateralis muscle.l",
+      "base_name": "Vastus lateralis muscle",
+      "normalized_stem": "vastus lateralis",
+      "side": "left",
+      "polys": 9356,
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Vastus Lateralis",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of thigh",
+        "Femoral nerve",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Vastus lateralis muscle.r",
+      "base_name": "Vastus lateralis muscle",
+      "normalized_stem": "vastus lateralis",
+      "side": "right",
+      "polys": 9356,
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Vastus Lateralis",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of thigh",
+        "Femoral nerve",
+        "Muscles",
+        "Muscles of lower limb",
+        "Right lower limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Vastus medialis muscle.l",
+      "base_name": "Vastus medialis muscle",
+      "normalized_stem": "vastus medialis",
+      "side": "left",
+      "polys": 6460,
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Vastus Medialis",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of thigh",
+        "Femoral nerve",
+        "Left lower limb",
+        "Muscles",
+        "Muscles of lower limb",
+        "Superficial muscles"
+      ]
+    },
+    {
+      "mesh_name": "Vastus medialis muscle.r",
+      "base_name": "Vastus medialis muscle",
+      "normalized_stem": "vastus medialis",
+      "side": "right",
+      "polys": 6460,
+      "canonical_groups": [
+        "quadriceps"
+      ],
+      "parent_groups": [],
+      "sub_muscle_label": "Vastus Medialis",
+      "views": [
+        "anterior"
+      ],
+      "collections": [
+        "4: Muscular system",
+        "Anterior compartment of thigh",
+        "Femoral nerve",
+        "Muscles",
+        "Muscles of lower limb",
+        "Right lower limb",
+        "Superficial muscles"
+      ]
+    }
+  ]
+}

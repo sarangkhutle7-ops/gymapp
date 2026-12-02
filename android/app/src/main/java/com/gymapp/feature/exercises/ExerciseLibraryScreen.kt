@@ -1,0 +1,363 @@
+package com.gymapp.feature.exercises
+
+import android.os.Build
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.media3.common.MediaItem
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
+import coil.ImageLoader
+import coil.compose.AsyncImage
+import coil.decode.GifDecoder
+import coil.decode.ImageDecoderDecoder
+import com.gymapp.core.designsystem.ApexCard
+import com.gymapp.core.designsystem.ApexStatusPill
+import com.gymapp.core.designsystem.ApexTheme
+import com.gymapp.core.designsystem.ApexTone
+import com.gymapp.data.remote.dto.ExerciseAlternativesResponseDto
+import com.gymapp.data.remote.dto.ExerciseDetailDto
+import com.gymapp.data.remote.dto.ExerciseSummaryDto
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ExerciseLibraryScreen(viewModel: ExerciseViewModel) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        OutlinedTextField(
+            value = state.query,
+            onValueChange = viewModel::updateQuery,
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
+            label = { Text("Search exercises by name or description") },
+            singleLine = true,
+            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        // Location & Difficulty quick filters
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            listOf("gym" to "Gym", "home" to "Home").forEach { (key, label) ->
+                FilterChip(
+                    selected = state.selectedLocation == key,
+                    onClick = { viewModel.selectLocation(key) },
+                    label = { Text(label) },
+                )
+            }
+            listOf("beginner", "intermediate", "advanced").forEach { diff ->
+                FilterChip(
+                    selected = state.selectedDifficulty == diff,
+                    onClick = { viewModel.selectDifficulty(diff) },
+                    label = { Text(diff.replaceFirstChar { it.uppercase() }) },
+                )
+            }
+        }
+
+        // Muscle group filter row
+        if (state.muscles.isNotEmpty()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                state.muscles.forEach { mg ->
+                    FilterChip(
+                        selected = state.selectedMuscleSlug == mg.slug,
+                        onClick = { viewModel.selectMuscle(mg.slug) },
+                        label = { Text(mg.name) },
+                    )
+                }
+            }
+        }
+
+        if (state.errorMessage != null) {
+            Text(
+                text = state.errorMessage!!,
+                color = MaterialTheme.colorScheme.tertiary,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+
+        if (state.isLoading) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+        } else if (state.exercises.isEmpty()) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text("No exercises match the selected filters.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        } else {
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                items(state.exercises, key = { it.id }) { ex ->
+                    ExerciseSummaryCard(
+                        exercise = ex,
+                        onClick = { viewModel.openExerciseDetail(ex.id) },
+                    )
+                }
+                item { Spacer(Modifier.height(12.dp)) }
+            }
+        }
+    }
+
+    val detail = state.selectedDetail
+    if (detail != null) {
+        ModalBottomSheet(onDismissRequest = viewModel::closeExerciseDetail) {
+            ExerciseDetailSheet(
+                detail = detail,
+                alternatives = state.alternatives,
+                onFindAlternatives = { viewModel.loadAlternatives(detail.id) },
+                onSelectAlternative = { altId -> viewModel.openExerciseDetail(altId) },
+                onClose = viewModel::closeExerciseDetail,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ExerciseSummaryCard(
+    exercise: ExerciseSummaryDto,
+    onClick: () -> Unit,
+) {
+    val c = ApexTheme.colors
+    ApexCard(tone = ApexTone.NEUTRAL, onClick = onClick) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AsyncImage(
+                model = exercise.thumbnailUrl,
+                contentDescription = exercise.name,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(64.dp)
+                    .clip(RoundedCornerShape(12.dp)),
+            )
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(exercise.name, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = "Activates: ${exercise.primaryMuscles.joinToString(", ")}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = c.intensityRed,
+                )
+                Text(
+                    text = "${exercise.equipmentName ?: "Bodyweight"} • ${exercise.difficulty} • ${exercise.locationSupport} • ${exercise.suggestedSets}×${exercise.suggestedReps}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExerciseDetailSheet(
+    detail: ExerciseDetailDto,
+    alternatives: ExerciseAlternativesResponseDto?,
+    onFindAlternatives: () -> Unit,
+    onSelectAlternative: (String) -> Unit,
+    onClose: () -> Unit,
+) {
+    val context = LocalContext.current
+    val gifLoader = remember(context) {
+        ImageLoader.Builder(context)
+            .components {
+                if (Build.VERSION.SDK_INT >= 28) add(ImageDecoderDecoder.Factory())
+                else add(GifDecoder.Factory())
+            }
+            .build()
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp)
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(detail.name, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+            IconButton(onClick = onClose) {
+                Icon(Icons.Default.Close, contentDescription = "Close")
+            }
+        }
+
+        Text(
+            "${detail.category} • ${detail.modality} • ${detail.difficulty} • ${detail.equipmentName ?: "Bodyweight"}",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Text(detail.description, style = MaterialTheme.typography.bodyLarge)
+
+        // Demonstration Media (supports MP4 via Media3 ExoPlayer and GIF/Images via Coil)
+        if (detail.media.isNotEmpty()) {
+            Text("Demonstrations", style = MaterialTheme.typography.titleMedium)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                detail.media.forEach { m ->
+                    if (m.mediaType == "mp4") {
+                        Mp4DemoPlayer(url = m.url)
+                    } else {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            AsyncImage(
+                                model = m.url,
+                                imageLoader = gifLoader,
+                                contentDescription = m.caption ?: detail.name,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .size(width = 220.dp, height = 160.dp)
+                                    .clip(RoundedCornerShape(14.dp)),
+                            )
+                            if (m.caption != null) {
+                                Text(m.caption, style = MaterialTheme.typography.labelMedium)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Text("Target Muscles", style = MaterialTheme.typography.titleMedium)
+        val distinctTargets = detail.muscleTargets.distinctBy { "${it.muscleGroupSlug}:${it.role}" }
+        distinctTargets.forEach { t ->
+            AssistChip(
+                onClick = {},
+                label = {
+                    Text("${t.muscleGroupName} (${t.role} • weight ${t.contributionWeight})")
+                },
+            )
+        }
+
+        GuidanceSection("Starting Position", detail.startingPosition)
+        GuidanceSection("Movement Technique", detail.movementTechnique)
+        GuidanceSection("Breathing", detail.breathingInstructions)
+        if (detail.commonMistakes.isNotEmpty()) {
+            GuidanceSection(
+                "Common Mistakes",
+                detail.commonMistakes.joinToString("\n") { "• $it" },
+            )
+        }
+        GuidanceSection("Safety Considerations", detail.safetyConsiderations)
+
+        val licenseLine = detail.media.firstOrNull()?.attributionText ?: "${detail.sourceName} (${detail.licenseSpdx})"
+        Text(
+            "Suggested: ${detail.suggestedSets} sets × ${detail.suggestedReps} reps • Source: $licenseLine",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
+        OutlinedButton(onClick = onFindAlternatives, modifier = Modifier.fillMaxWidth()) {
+            Text("Find Smart Alternatives")
+        }
+
+        if (alternatives != null) {
+            ApexStatusPill(text = "SMART REPLACEMENTS", tone = ApexTone.PURPLE)
+            Text(alternatives.disclaimer, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            alternatives.alternatives.forEach { alt ->
+                ApexCard(tone = ApexTone.PURPLE) {
+                    Text("${alt.name} (${alt.equipmentName ?: "Bodyweight"})", style = MaterialTheme.typography.titleMedium)
+                    Text(alt.whySuitable, style = MaterialTheme.typography.bodyMedium, color = ApexTheme.colors.progressGreen)
+                    Text("Differences: ${alt.biomechanicalDifferences}", style = MaterialTheme.typography.bodySmall)
+                    Button(onClick = { onSelectAlternative(alt.exerciseId) }, shape = RoundedCornerShape(12.dp)) {
+                        Text("View Exercise")
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.height(24.dp))
+    }
+}
+
+@Composable
+private fun GuidanceSection(title: String, body: String) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(title, style = MaterialTheme.typography.titleMedium)
+        Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun Mp4DemoPlayer(url: String) {
+    val context = LocalContext.current
+    val player = remember(url) {
+        ExoPlayer.Builder(context).build().apply {
+            setMediaItem(MediaItem.fromUri(url))
+            repeatMode = ExoPlayer.REPEAT_MODE_ALL
+            prepare()
+        }
+    }
+    DisposableEffect(player) {
+        onDispose { player.release() }
+    }
+    AndroidView(
+        factory = { ctx -> PlayerView(ctx).apply { this.player = player } },
+        modifier = Modifier
+            .size(width = 240.dp, height = 160.dp)
+            .clip(RoundedCornerShape(14.dp)),
+    )
+}

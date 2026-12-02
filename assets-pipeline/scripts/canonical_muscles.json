@@ -1,0 +1,258 @@
+{
+  "version": "1.1.0",
+  "groups": [
+    {
+      "slug": "chest",
+      "name": "Chest",
+      "parent": null,
+      "bilateral": true,
+      "sub_muscles": [
+        "upper_chest",
+        "middle_chest",
+        "lower_chest"
+      ]
+    },
+    {
+      "slug": "upper_chest",
+      "name": "Upper Chest",
+      "parent": "chest",
+      "bilateral": true,
+      "ta2_candidates": [
+        "clavicular head of pectoralis major muscle",
+        "clavicular head of pectoralis major",
+        "clavicular part of pectoralis major"
+      ]
+    },
+    {
+      "slug": "middle_chest",
+      "name": "Middle Chest",
+      "parent": "chest",
+      "bilateral": true,
+      "ta2_candidates": [
+        "sternocostal head of pectoralis major muscle",
+        "sternocostal head of pectoralis major",
+        "sternocostal part of pectoralis major"
+      ]
+    },
+    {
+      "slug": "lower_chest",
+      "name": "Lower Chest",
+      "parent": "chest",
+      "bilateral": true,
+      "ta2_candidates": [
+        "abdominal part of pectoralis major muscle",
+        "abdominal part of pectoralis major"
+      ]
+    },
+    {
+      "slug": "back",
+      "name": "Back",
+      "parent": null,
+      "bilateral": true,
+      "sub_muscles": [
+        "latissimus_dorsi",
+        "trapezius",
+        "rhomboids"
+      ]
+    },
+    {
+      "slug": "latissimus_dorsi",
+      "name": "Latissimus Dorsi",
+      "parent": "back",
+      "bilateral": true,
+      "ta2_candidates": [
+        "latissimus dorsi muscle"
+      ]
+    },
+    {
+      "slug": "trapezius",
+      "name": "Trapezius",
+      "parent": "back",
+      "bilateral": true,
+      "ta2_candidates": [
+        "descending part of trapezius muscle",
+        "transverse part of trapezius muscle",
+        "ascending part of trapezius muscle"
+      ]
+    },
+    {
+      "slug": "rhomboids",
+      "name": "Rhomboids",
+      "parent": "back",
+      "bilateral": true,
+      "ta2_candidates": [
+        "rhomboid major",
+        "rhomboid minor"
+      ]
+    },
+    {
+      "slug": "shoulders",
+      "name": "Shoulders",
+      "parent": null,
+      "bilateral": true,
+      "sub_muscles": [
+        "anterior_deltoid",
+        "lateral_deltoid",
+        "posterior_deltoid"
+      ]
+    },
+    {
+      "slug": "anterior_deltoid",
+      "name": "Anterior Deltoid",
+      "parent": "shoulders",
+      "bilateral": true,
+      "ta2_candidates": [
+        "clavicular part of deltoid"
+      ]
+    },
+    {
+      "slug": "lateral_deltoid",
+      "name": "Lateral Deltoid",
+      "parent": "shoulders",
+      "bilateral": true,
+      "ta2_candidates": [
+        "acromial part of deltoid"
+      ]
+    },
+    {
+      "slug": "posterior_deltoid",
+      "name": "Posterior Deltoid",
+      "parent": "shoulders",
+      "bilateral": true,
+      "ta2_candidates": [
+        "scapular spinal part of deltoid"
+      ]
+    },
+    {
+      "slug": "biceps",
+      "name": "Biceps Brachii",
+      "parent": null,
+      "bilateral": true,
+      "ta2_candidates": [
+        "long head of biceps brachii",
+        "short head of biceps brachii"
+      ]
+    },
+    {
+      "slug": "brachialis",
+      "name": "Brachialis",
+      "parent": null,
+      "bilateral": true,
+      "ta2_candidates": [
+        "brachialis muscle",
+        "brachialis"
+      ]
+    },
+    {
+      "slug": "triceps",
+      "name": "Triceps Brachii",
+      "parent": null,
+      "bilateral": true,
+      "ta2_candidates": [
+        "long head of triceps brachii",
+        "lateral head of triceps brachii",
+        "medial head of triceps brachii"
+      ]
+    },
+    {
+      "slug": "forearms",
+      "name": "Forearms",
+      "parent": null,
+      "bilateral": true,
+      "ta2_candidates": [
+        "brachioradialis muscle",
+        "brachioradialis",
+        "flexor carpi radialis",
+        "extensor digitorum"
+      ]
+    },
+    {
+      "slug": "abdominals",
+      "name": "Abdominals",
+      "parent": null,
+      "bilateral": true,
+      "ta2_candidates": [
+        "rectus abdominis"
+      ]
+    },
+    {
+      "slug": "obliques",
+      "name": "Obliques",
+      "parent": null,
+      "bilateral": true,
+      "ta2_candidates": [
+        "external abdominal oblique",
+        "internal abdominal oblique"
+      ]
+    },
+    {
+      "slug": "quadriceps",
+      "name": "Quadriceps",
+      "parent": null,
+      "bilateral": true,
+      "ta2_candidates": [
+        "rectus femoris",
+        "vastus lateralis",
+        "vastus medialis",
+        "vastus intermedius"
+      ]
+    },
+    {
+      "slug": "hamstrings",
+      "name": "Hamstrings",
+      "parent": null,
+      "bilateral": true,
+      "ta2_candidates": [
+        "long head of biceps femoris",
+        "short head of biceps femoris",
+        "semitendinosus muscle",
+        "semimembranosus muscle"
+      ]
+    },
+    {
+      "slug": "glutes",
+      "name": "Glutes",
+      "parent": null,
+      "bilateral": true,
+      "ta2_candidates": [
+        "gluteus maximus",
+        "gluteus medius",
+        "gluteus minimus"
+      ]
+    },
+    {
+      "slug": "adductors",
+      "name": "Adductors",
+      "parent": null,
+      "bilateral": true,
+      "ta2_candidates": [
+        "adductor longus",
+        "adductor magnus",
+        "adductor brevis",
+        "gracilis"
+      ]
+    },
+    {
+      "slug": "abductors",
+      "name": "Abductors",
+      "parent": null,
+      "bilateral": true,
+      "ta2_candidates": [
+        "tensor fasciae latae",
+        "gluteus medius",
+        "gluteus minimus"
+      ]
+    },
+    {
+      "slug": "calves",
+      "name": "Calves",
+      "parent": null,
+      "bilateral": true,
+      "ta2_candidates": [
+        "medial head of gastrocnemius",
+        "lateral head of gastrocnemius",
+        "soleus muscle"
+      ]
+    }
+  ]
+}

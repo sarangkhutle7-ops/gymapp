@@ -1,0 +1,63 @@
+# Environment & raw staging
+.env
+.env.*
+!.env.example
+assets-pipeline/raw/
+assets-pipeline/output/muscle_export_test.glb
+*.blend1
+*.blend2
+
+# Secrets, signing keystores & certificates
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+keystore.properties
+google-services.json
+service-account*.json
+*credentials*.json
+
+# Local dev databases
+*.db
+*.sqlite
+*.sqlite3
+backend/dev_preview.db
+
+# Python & FastAPI
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+backend/.venv/
+.pytest_cache/
+**/.pytest_cache/
+*.egg-info/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Android / Kotlin / Gradle
+.gradle/
+**/.gradle/
+.kotlin/
+**/.kotlin/
+build/
+**/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+.cxx/
+*.iml
+.idea/
+**/.idea/
+
+# Tooling & OS
+.agents/
+.DS_Store
+Thumbs.db

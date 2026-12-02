@@ -1,0 +1,86 @@
+name: ApexMuscle Cloud CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend-tests:
+    name: Backend Pytest & PostgreSQL Migrations
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: gymapp
+          POSTGRES_PASSWORD: gymapp_ci_password
+          POSTGRES_DB: gymapp_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run unit & API tests (SQLite)
+        working-directory: backend
+        run: pytest -v
+
+      - name: Run Alembic migrations & tests against PostgreSQL 16
+        working-directory: backend
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://gymapp:gymapp_ci_password@localhost:5432/gymapp_test
+          DATABASE_URL: postgresql+psycopg://gymapp:gymapp_ci_password@localhost:5432/gymapp_test
+          APP_ENV: test
+        run: |
+          python scripts/run_migrations.py
+          pytest -v
+
+      - name: Build production Docker image
+        run: docker build -t apexmuscle-api:ci ./backend
+
+  android-verify:
+    name: Android Unit Tests & Debug APK Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('android/**/*.gradle*', 'android/gradle/libs.versions.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Run Android unit tests and assembleDebug
+        working-directory: android
+        run: |
+          chmod +x ./gradlew || true
+          gradle testDebugUnitTest assembleDebug --no-daemon
