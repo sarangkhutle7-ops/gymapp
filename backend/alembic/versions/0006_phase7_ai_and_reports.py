@@ -1,7 +1,7 @@
 """Phase 7 AI recommendations and AI coach conversation tables.
 
 Revision ID: 0006_phase7_ai_and_reports
-Revises: 0005_phase6_advanced_intelligence
+Revises: 0005_phase6_adv_intelligence
 Create Date: 2026-11-28
 """
 from __future__ import annotations
@@ -10,7 +10,7 @@ from alembic import op
 import sqlalchemy as sa
 
 revision = "0006_phase7_ai_and_reports"
-down_revision = "0005_phase6_advanced_intelligence"
+down_revision = "0005_phase6_adv_intelligence"
 branch_labels = None
 depends_on = None
 

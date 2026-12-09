@@ -1,6 +1,6 @@
 """Phase 6 progressive overload, muscle balance, training load, fatigue, and substitutions.
 
-Revision ID: 0005_phase6_advanced_intelligence
+Revision ID: 0005_phase6_adv_intelligence
 Revises: 0004_phase4_muscle_intelligence
 Create Date: 2026-11-28
 """
@@ -9,7 +9,7 @@ from __future__ import annotations
 from alembic import op
 import sqlalchemy as sa
 
-revision = "0005_phase6_advanced_intelligence"
+revision = "0005_phase6_adv_intelligence"
 down_revision = "0004_phase4_muscle_intelligence"
 branch_labels = None
 depends_on = None

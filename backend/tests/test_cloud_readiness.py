@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import json
 
+from pathlib import Path
+
 import pytest
+from alembic.config import Config
+from alembic.script import ScriptDirectory
 from starlette.requests import Request
 
 from app.api.deps import get_client_ip
@@ -137,3 +141,15 @@ def test_gemini_mocked_fenced_json_response_and_header_auth(client, monkeypatch)
     monkeypatch.delenv("AI_API_KEY", raising=False)
     monkeypatch.delenv("AI_MODEL", raising=False)
     get_settings.cache_clear()
+
+
+def test_alembic_revision_ids_fit_postgres_varchar32() -> None:
+    backend_dir = Path(__file__).resolve().parents[1]
+    cfg = Config(str(backend_dir / "alembic.ini"))
+    cfg.set_main_option("script_location", str(backend_dir / "alembic"))
+    script = ScriptDirectory.from_config(cfg)
+    revs = list(script.walk_revisions())
+    assert len(revs) >= 6
+    for rev in revs:
+        assert len(rev.revision) <= 32, f"Alembic revision '{rev.revision}' exceeds PostgreSQL VARCHAR(32)"
+
