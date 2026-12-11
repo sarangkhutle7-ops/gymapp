@@ -64,25 +64,32 @@ class SplitPlannerViewModel @Inject constructor(
     fun refresh() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+            val exercisesResult = runCatching { repo.searchExercises() }
+            val exercises = exercisesResult.getOrElse { repo.getCachedExercisesSnapshot() }
+            val muscles = runCatching { repo.listMuscles() }.getOrDefault(emptyList())
+
             runCatching {
                 val plan = repo.getCurrentWorkoutPlan()
                 val splits = repo.listWorkoutSplits()
-                val muscles = repo.listMuscles()
-                val exercises = repo.searchExercises()
-                Triple(plan, splits, muscles to exercises)
-            }.onSuccess { (plan, splits, catalog) ->
+                plan to splits
+            }.onSuccess { (plan, splits) ->
                 _uiState.update {
                     it.copy(
                         isLoading = false,
                         currentPlan = plan,
                         allSplits = splits,
-                        muscles = catalog.first,
-                        exercises = catalog.second,
+                        muscles = muscles.ifEmpty { it.muscles },
+                        exercises = exercises.ifEmpty { it.exercises },
                     )
                 }
             }.onFailure { err ->
                 _uiState.update {
-                    it.copy(isLoading = false, errorMessage = ApiErrorParser.toUserMessage(err, "Unable to load workout splits"))
+                    it.copy(
+                        isLoading = false,
+                        muscles = muscles.ifEmpty { it.muscles },
+                        exercises = exercises.ifEmpty { it.exercises },
+                        errorMessage = ApiErrorParser.toUserMessage(err, "Unable to load workout splits"),
+                    )
                 }
             }
         }
@@ -118,6 +125,7 @@ class SplitPlannerViewModel @Inject constructor(
 
     fun openNewBuilder() {
         _uiState.update { it.copy(builderDraft = SplitBuilderDraft()) }
+        if (_uiState.value.exercises.isEmpty()) refresh()
     }
 
     fun openEditBuilder(split: WorkoutSplitDto) {
@@ -135,6 +143,7 @@ class SplitPlannerViewModel @Inject constructor(
             },
         )
         _uiState.update { it.copy(builderDraft = draft) }
+        if (_uiState.value.exercises.isEmpty()) refresh()
     }
 
     fun closeBuilder() {

@@ -110,24 +110,7 @@ class ExerciseViewModel @Inject constructor(
         }.onSuccess { list ->
             _uiState.update { it.copy(isLoading = false, exercises = list) }
         }.onFailure { err ->
-            val cached = repo.cachedExercisesFlow.firstOrNull().orEmpty().map { ce ->
-                ExerciseSummaryDto(
-                    id = ce.id,
-                    slug = ce.slug,
-                    name = ce.name,
-                    category = ce.category,
-                    modality = ce.modality,
-                    difficulty = ce.difficulty,
-                    locationSupport = ce.locationSupport,
-                    equipmentSlug = ce.equipmentSlug,
-                    equipmentName = ce.equipmentName,
-                    primaryMuscles = runCatching { json.decodeFromString<List<String>>(ce.primaryMusclesJson) }.getOrDefault(emptyList()),
-                    secondaryMuscles = runCatching { json.decodeFromString<List<String>>(ce.secondaryMusclesJson) }.getOrDefault(emptyList()),
-                    thumbnailUrl = ce.thumbnailUrl,
-                    suggestedSets = ce.suggestedSets,
-                    suggestedReps = ce.suggestedReps,
-                )
-            }
+            val cached = repo.getCachedExercisesSnapshot()
             _uiState.update {
                 it.copy(
                     isLoading = false,

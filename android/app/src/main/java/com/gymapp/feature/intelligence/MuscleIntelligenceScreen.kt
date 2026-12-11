@@ -1,5 +1,8 @@
 package com.gymapp.feature.intelligence
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -18,13 +21,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
@@ -45,6 +46,11 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gymapp.core.designsystem.ApexCard
+import com.gymapp.core.designsystem.ApexIconBadgeButton
+import com.gymapp.core.designsystem.ApexLoadingView
+import com.gymapp.core.designsystem.ApexPrimaryButton
+import com.gymapp.core.designsystem.ApexProgressBar
+import com.gymapp.core.designsystem.ApexRadius
 import com.gymapp.core.designsystem.ApexSectionHeader
 import com.gymapp.core.designsystem.ApexStatusPill
 import com.gymapp.core.designsystem.ApexTheme
@@ -62,12 +68,20 @@ fun MuscleIntelligenceScreen(
 
     if (state.isLoading && state.muscleMap == null) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
+            ApexLoadingView(message = "Loading 3D anatomy & recovery...")
         }
         return
     }
 
     val recBySlug = state.recovery?.estimates?.associateBy { it.muscleSlug } ?: emptyMap()
+    val segColors = SegmentedButtonDefaults.colors(
+        activeContainerColor = c.aiPurple.copy(alpha = 0.16f),
+        activeContentColor = c.aiPurple,
+        inactiveContainerColor = c.surface,
+        inactiveContentColor = c.textSecondary,
+        activeBorderColor = c.aiPurple.copy(alpha = 0.45f),
+        inactiveBorderColor = c.borderSubtle,
+    )
 
     LazyColumn(
         modifier = Modifier
@@ -81,9 +95,12 @@ fun MuscleIntelligenceScreen(
                 title = "3D Muscle Intelligence",
                 subtitle = "Interactive anatomy, activation & recovery telemetry",
                 trailing = {
-                    OutlinedButton(onClick = viewModel::refresh, shape = RoundedCornerShape(12.dp)) {
-                        Text("Refresh", maxLines = 1, softWrap = false)
-                    }
+                    ApexIconBadgeButton(
+                        icon = Icons.Default.Refresh,
+                        contentDescription = "Refresh anatomy",
+                        onClick = viewModel::refresh,
+                        isSpinning = state.isLoading,
+                    )
                 },
             )
         }
@@ -100,8 +117,9 @@ fun MuscleIntelligenceScreen(
                             selected = state.cameraView == view,
                             onClick = { viewModel.setCameraView(view) },
                             shape = SegmentedButtonDefaults.itemShape(index = idx, count = 2),
+                            colors = segColors,
                         ) {
-                            Text(label)
+                            Text(label, maxLines = 1)
                         }
                     }
                 }
@@ -115,8 +133,9 @@ fun MuscleIntelligenceScreen(
                                 index = idx,
                                 count = BilateralSideFilter.entries.size,
                             ),
+                            colors = segColors,
                         ) {
-                            Text("Side: ${side.label}")
+                            Text("Side: ${side.label}", maxLines = 1)
                         }
                     }
                 }
@@ -186,7 +205,7 @@ fun MuscleIntelligenceScreen(
                         "Posterior Muscle Groups & Subdivisions"
                     },
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = c.textSecondary,
                 )
                 Row(
                     modifier = Modifier
@@ -248,14 +267,16 @@ fun MuscleIntelligenceScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             ApexStatusPill(text = "SELECTED TARGET", tone = ApexTone.PURPLE)
-                            Text(sel.title, style = MaterialTheme.typography.titleLarge)
+                            Text(sel.title, style = MaterialTheme.typography.titleLarge, color = c.textPrimary)
                             Text(
                                 sel.subtitle,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = c.textSecondary,
                             )
                         }
-                        TextButton(onClick = viewModel::clearSelection) { Text("Clear") }
+                        TextButton(onClick = viewModel::clearSelection) {
+                            Text("Clear", color = c.aiPurple)
+                        }
                     }
 
                     sel.meshName?.let { mName ->
@@ -269,19 +290,22 @@ fun MuscleIntelligenceScreen(
                     Text(
                         "Stimulus: ${sel.stimulusScore} • Effective sets: ${sel.effectiveSets} • Remaining: ${sel.remainingRecoveryHours}h (${sel.visualState.replace("_", " ")})",
                         style = MaterialTheme.typography.bodyMedium,
+                        color = c.textPrimary,
                     )
 
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(
-                            onClick = { viewModel.openReadinessCheck(sel.readinessSlug, sel.readinessDisplayName) },
-                            shape = RoundedCornerShape(12.dp),
-                        ) {
-                            Text("Check Readiness")
-                        }
-                    }
+                    ApexPrimaryButton(
+                        text = "Check Readiness",
+                        onClick = { viewModel.openReadinessCheck(sel.readinessSlug, sel.readinessDisplayName) },
+                        tone = ApexTone.PURPLE,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
 
                     if (state.isLoadingExercises) {
-                        Text("Loading exercises for ${sel.primaryGroupSlug}...", style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            "Loading exercises for ${sel.primaryGroupSlug}...",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = c.textSecondary,
+                        )
                     } else if (state.relatedExercises.isNotEmpty()) {
                         Text(
                             "Targeted Exercises (${state.relatedExercises.size}): " +
@@ -314,20 +338,22 @@ fun MuscleIntelligenceScreen(
 
         state.latestReadinessResult?.let { res ->
             item {
-                Card(
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(
-                            "Readiness Assessment: ${res.computedStatus.replace("_", " ").uppercase()}",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = if (res.painOrWeaknessOverride) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-                        )
-                        Text(res.rationale, style = MaterialTheme.typography.bodyMedium)
-                        Text(res.disclaimer, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                val resTone = if (res.painOrWeaknessOverride) ApexTone.RED else ApexTone.GREEN
+                ApexCard(tone = resTone) {
+                    ApexStatusPill(
+                        text = res.computedStatus.replace("_", " ").uppercase(),
+                        tone = resTone,
+                    )
+                    Text(
+                        res.rationale,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = c.textPrimary,
+                    )
+                    Text(
+                        res.disclaimer,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = c.textSecondary,
+                    )
                 }
             }
         }
@@ -366,7 +392,7 @@ fun MuscleIntelligenceScreen(
                 Text(
                     "${map.stimulusDisclaimer}\n${map.recoveryDisclaimer}\n3D Anatomy: Z-Anatomy / BodyParts3D (CC BY-SA 4.0).",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = c.textSecondary,
                 )
                 Spacer(Modifier.height(16.dp))
             }
@@ -387,9 +413,10 @@ fun MuscleIntelligenceScreen(
 
 @Composable
 private fun LegendChip(label: String, color: Color) {
+    val c = ApexTheme.colors
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(modifier = Modifier.size(10.dp).background(color, CircleShape))
-        Text(label, style = MaterialTheme.typography.labelMedium)
+        Text(label, style = MaterialTheme.typography.labelMedium, color = c.textSecondary)
     }
 }
 
@@ -409,23 +436,35 @@ private fun MuscleNodeCard(
         else -> MusclePalette.SlateUntrained to ApexTone.NEUTRAL
     }
 
-    ApexCard(tone = cardTone) {
+    ApexCard(
+        tone = cardTone,
+        modifier = Modifier.animateContentSize(),
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(node.anatomicalName, style = MaterialTheme.typography.titleMedium)
+                Text(node.anatomicalName, style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
                 Text(
                     "${node.muscleGroupName} • ${node.visualState.replace("_", " ")}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = stateColor,
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                TextButton(onClick = onSelectIn3D) { Text("Focus 3D") }
-                OutlinedButton(onClick = onCheckReadiness, shape = RoundedCornerShape(12.dp)) { Text("Readiness") }
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = onSelectIn3D) {
+                    Text("Focus 3D", color = c.aiPurple)
+                }
+                OutlinedButton(
+                    onClick = onCheckReadiness,
+                    shape = RoundedCornerShape(ApexRadius.Chip),
+                    border = BorderStroke(1.dp, stateColor.copy(alpha = 0.5f)),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = c.textPrimary),
+                ) {
+                    Text("Readiness")
+                }
             }
         }
 
@@ -433,13 +472,11 @@ private fun MuscleNodeCard(
             Text(
                 "Stimulus: ${node.stimulusScore} • Effective sets: ${node.effectiveSets} • Remaining: ${node.remainingRecoveryHours}h / ${node.estimatedRecoveryHours ?: 0.0}h",
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = c.textSecondary,
             )
-            LinearProgressIndicator(
-                progress = { (node.recoveryProgressPct / 100.0).toFloat().coerceIn(0f, 1f) },
-                color = stateColor,
-                trackColor = c.borderSubtle,
-                modifier = Modifier.fillMaxWidth(),
+            ApexProgressBar(
+                progress = (node.recoveryProgressPct / 100.0).toFloat().coerceIn(0f, 1f),
+                tone = cardTone,
             )
         }
 
@@ -453,13 +490,16 @@ private fun MuscleNodeCard(
 
         if (recoveryDetail != null) {
             TextButton(onClick = { expanded = !expanded }) {
-                Text(if (expanded) "Hide Formula & Inputs (${recoveryDetail.modelVersionTag})" else "Explain Recovery (${recoveryDetail.modelVersionTag})")
+                Text(
+                    text = if (expanded) "Hide Formula & Inputs (${recoveryDetail.modelVersionTag})" else "Explain Recovery (${recoveryDetail.modelVersionTag})",
+                    color = c.aiPurple,
+                )
             }
-            if (expanded) {
+            AnimatedVisibility(visible = expanded) {
                 Text(
                     "Inputs: ${recoveryDetail.calculationInputs}\nBreakdown: ${recoveryDetail.formulaBreakdown}",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = c.textSecondary,
                 )
             }
         }
@@ -474,15 +514,19 @@ private fun ReadinessDialog(
     onDismiss: () -> Unit,
     onSubmit: () -> Unit,
 ) {
+    val c = ApexTheme.colors
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Readiness Check: ${draft.anatomicalName}") },
+        containerColor = c.surface,
+        titleContentColor = c.textPrimary,
+        textContentColor = c.textSecondary,
+        title = { Text("Readiness Check: ${draft.anatomicalName}", color = c.textPrimary) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Text("1. Muscle soreness?", style = MaterialTheme.typography.titleMedium)
+                Text("1. Muscle soreness?", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
                 Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf("none", "mild", "moderate", "severe").forEach { lvl ->
                         FilterChip(
@@ -497,13 +541,13 @@ private fun ReadinessDialog(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("2. Unusual pain?")
+                    Text("2. Unusual pain?", color = c.textPrimary)
                     Switch(
                         checked = draft.unusualPain,
                         onCheckedChange = { checked -> onUpdate { it.copy(unusualPain = checked) } },
                     )
                 }
-                Text("3. Subjective strength status", style = MaterialTheme.typography.titleMedium)
+                Text("3. Subjective strength status", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
                 Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf("normal" to "Normal", "slightly_reduced" to "Slightly reduced", "significantly_reduced" to "Significantly reduced")
                         .forEach { (k, lbl) ->
@@ -514,7 +558,7 @@ private fun ReadinessDialog(
                             )
                         }
                 }
-                Text("4. Overall systemic fatigue", style = MaterialTheme.typography.titleMedium)
+                Text("4. Overall systemic fatigue", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
                 Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf("normal" to "Normal", "slightly_tired" to "Slightly tired", "very_tired" to "Very tired")
                         .forEach { (k, lbl) ->
@@ -528,12 +572,16 @@ private fun ReadinessDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onSubmit, enabled = !isSubmitting) {
-                Text(if (isSubmitting) "Evaluating..." else "Submit")
-            }
+            ApexPrimaryButton(
+                text = "Submit",
+                onClick = onSubmit,
+                enabled = !isSubmitting,
+                isLoading = isSubmitting,
+                tone = ApexTone.PURPLE,
+            )
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text("Cancel", color = c.textSecondary) }
         },
     )
 }

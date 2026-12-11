@@ -11,6 +11,7 @@ import com.gymapp.data.remote.dto.CurrentWorkoutPlanDto
 import com.gymapp.data.remote.dto.ExerciseAlternativeDto
 import com.gymapp.data.remote.dto.ExerciseAlternativesResponseDto
 import com.gymapp.data.remote.dto.ExerciseSummaryDto
+import com.gymapp.data.remote.dto.MuscleGroupDto
 import com.gymapp.data.remote.dto.PersonalRecordDto
 import com.gymapp.data.remote.dto.SessionExerciseInputDto
 import com.gymapp.data.remote.dto.WorkoutSessionDto
@@ -69,6 +70,7 @@ data class WorkoutTrackerUiState(
     val isLoading: Boolean = true,
     val currentPlan: CurrentWorkoutPlanDto? = null,
     val exerciseCatalog: List<ExerciseSummaryDto> = emptyList(),
+    val muscles: List<MuscleGroupDto> = emptyList(),
     val activeWorkout: ActiveWorkoutUi? = null,
     val restRemainingSec: Int = 0,
     val history: List<WorkoutSessionDto> = emptyList(),
@@ -156,20 +158,23 @@ class WorkoutTrackerViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
             val autoSynced = runCatching { repo.syncPendingWorkouts() }.getOrDefault(0)
+            val catalog = runCatching { repo.searchExercises() }.getOrElse { repo.getCachedExercisesSnapshot() }
+            val muscles = runCatching { repo.listMuscles() }.getOrDefault(emptyList())
+
             runCatching {
                 val plan = repo.getCurrentWorkoutPlan()
-                val catalog = repo.searchExercises()
                 val history = repo.getWorkoutHistory()
                 val prs = repo.listPersonalRecords()
-                Triple(plan, catalog, history to prs)
-            }.onSuccess { (plan, catalog, histPrs) ->
+                Triple(plan, history, prs)
+            }.onSuccess { (plan, history, prs) ->
                 _uiState.update {
                     it.copy(
                         isLoading = false,
                         currentPlan = plan,
-                        exerciseCatalog = catalog,
-                        history = histPrs.first,
-                        personalRecords = histPrs.second,
+                        exerciseCatalog = catalog.ifEmpty { it.exerciseCatalog },
+                        muscles = muscles.ifEmpty { it.muscles },
+                        history = history,
+                        personalRecords = prs,
                         statusBanner = if (autoSynced > 0) "Synced $autoSynced offline workout(s) to cloud." else it.statusBanner,
                     )
                 }
@@ -177,29 +182,12 @@ class WorkoutTrackerViewModel @Inject constructor(
                 val cachedPlan = repo.cachedCurrentPlanFlow.firstOrNull()?.let { ent ->
                     runCatching { json.decodeFromString<CurrentWorkoutPlanDto>(ent.planJson) }.getOrNull()
                 }
-                val cachedCatalog = repo.cachedExercisesFlow.firstOrNull().orEmpty().map { ce ->
-                    ExerciseSummaryDto(
-                        id = ce.id,
-                        slug = ce.slug,
-                        name = ce.name,
-                        category = ce.category,
-                        modality = ce.modality,
-                        difficulty = ce.difficulty,
-                        locationSupport = ce.locationSupport,
-                        equipmentSlug = ce.equipmentSlug,
-                        equipmentName = ce.equipmentName,
-                        primaryMuscles = runCatching { json.decodeFromString<List<String>>(ce.primaryMusclesJson) }.getOrDefault(emptyList()),
-                        secondaryMuscles = runCatching { json.decodeFromString<List<String>>(ce.secondaryMusclesJson) }.getOrDefault(emptyList()),
-                        thumbnailUrl = ce.thumbnailUrl,
-                        suggestedSets = ce.suggestedSets,
-                        suggestedReps = ce.suggestedReps,
-                    )
-                }
                 _uiState.update {
                     it.copy(
                         isLoading = false,
                         currentPlan = it.currentPlan ?: cachedPlan,
-                        exerciseCatalog = it.exerciseCatalog.ifEmpty { cachedCatalog },
+                        exerciseCatalog = it.exerciseCatalog.ifEmpty { catalog },
+                        muscles = muscles.ifEmpty { it.muscles },
                         statusBanner = "Offline mode: ${ApiErrorParser.toUserMessage(err)}",
                     )
                 }
@@ -536,6 +524,21 @@ class WorkoutTrackerViewModel @Inject constructor(
                 val w = s.weightText.toDoubleOrNull() ?: 0.0
                 val r = s.repsText.toIntOrNull() ?: 0
                 w * r
+            }
+        }
+    }
+
+    fun discardActiveWorkout() {
+        val active = _uiState.value.activeWorkout ?: return
+        restTimerJob?.cancel()
+        viewModelScope.launch {
+            repo.resolveDiscardConflict(active.clientSessionId)
+            _uiState.update {
+                it.copy(
+                    activeWorkout = null,
+                    restRemainingSec = 0,
+                    statusBanner = "Discarded active workout draft.",
+                )
             }
         }
     }

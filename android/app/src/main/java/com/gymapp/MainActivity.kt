@@ -5,7 +5,16 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.animation.Crossfade
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,18 +28,16 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -40,9 +47,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
@@ -55,10 +63,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.gymapp.core.designsystem.ApexLoadingView
 import com.gymapp.core.designsystem.ApexMuscleTheme
 import com.gymapp.core.designsystem.ApexScreenBackdrop
 import com.gymapp.core.designsystem.ApexTheme
 import com.gymapp.core.designsystem.AppThemeMode
+import com.gymapp.core.designsystem.rememberPressScale
 import com.gymapp.data.GymRepository
 import com.gymapp.feature.aicoach.AiCoachSheetContent
 import com.gymapp.feature.auth.AuthScreen
@@ -98,16 +108,24 @@ class MainActivity : ComponentActivity() {
                 AppThemeMode.SYSTEM -> isSystemInDarkTheme()
             }
             val view = LocalView.current
-            if (!view.isInEditMode) {
-                SideEffect {
-                    val window = (view.context as? Activity)?.window ?: return@SideEffect
-                    val controller = WindowCompat.getInsetsController(window, view)
-                    controller.isAppearanceLightStatusBars = !isDark
-                    controller.isAppearanceLightNavigationBars = !isDark
-                }
-            }
             ApexMuscleTheme(darkTheme = isDark) {
-                ApexMuscleRootApp()
+                val bgColor = ApexTheme.colors.background
+                if (!view.isInEditMode) {
+                    SideEffect {
+                        val window = (view.context as? Activity)?.window ?: return@SideEffect
+                        window.decorView.setBackgroundColor(bgColor.toArgb())
+                        val controller = WindowCompat.getInsetsController(window, view)
+                        controller.isAppearanceLightStatusBars = !isDark
+                        controller.isAppearanceLightNavigationBars = !isDark
+                    }
+                }
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = bgColor,
+                    contentColor = ApexTheme.colors.textPrimary,
+                ) {
+                    ApexMuscleRootApp()
+                }
             }
         }
     }
@@ -120,13 +138,17 @@ fun ApexMuscleRootApp() {
     val cachedProfile by authViewModel.cachedProfile.collectAsStateWithLifecycle()
     var showOnboarding by remember { mutableStateOf(false) }
 
-    Crossfade(targetState = isLoggedIn, label = "rootAuthState") { logged ->
+    AnimatedContent(
+        targetState = isLoggedIn,
+        transitionSpec = {
+            fadeIn(tween(260)) togetherWith fadeOut(tween(200))
+        },
+        label = "rootAuthState",
+    ) { logged ->
         when (logged) {
             null -> {
                 ApexScreenBackdrop {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator()
-                    }
+                    ApexLoadingView(message = "Preparing ApexMuscle...")
                 }
             }
             false -> AuthScreen(viewModel = authViewModel)
@@ -152,102 +174,146 @@ private fun MainTabShell(onOpenOnboarding: () -> Unit) {
     val currentDestination = backStackEntry?.destination
     var showAiCoach by rememberSaveable { mutableStateOf(false) }
     val c = ApexTheme.colors
+    val fabInteraction = remember { MutableInteractionSource() }
+    val fabScale = rememberPressScale(fabInteraction)
 
-    Scaffold(
-        containerColor = Color.Transparent,
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = { showAiCoach = true },
-                containerColor = c.aiPurple,
-                contentColor = Color.White,
-                shape = RoundedCornerShape(16.dp),
-                elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 6.dp),
-            ) {
-                Icon(Icons.Default.AutoAwesome, contentDescription = "Open AI Coach")
-            }
-        },
-        bottomBar = {
-            Column {
-                HorizontalDivider(color = c.borderSubtle, thickness = 1.dp)
-                NavigationBar(
-                    containerColor = c.surface,
+    val navigateTab: (TopTab) -> Unit = { tab ->
+        navController.navigate(tab.route) {
+            popUpTo(TopTab.Home.route) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    ApexScreenBackdrop {
+        Scaffold(
+            containerColor = Color.Transparent,
+            contentColor = c.textPrimary,
+            floatingActionButton = {
+                FloatingActionButton(
+                    onClick = { showAiCoach = true },
+                    interactionSource = fabInteraction,
+                    containerColor = c.aiPurple,
+                    contentColor = Color.White,
+                    shape = RoundedCornerShape(16.dp),
+                    elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 6.dp),
+                    modifier = Modifier.scale(fabScale),
+                ) {
+                    Icon(Icons.Default.AutoAwesome, contentDescription = "Open AI Coach")
+                }
+            },
+            bottomBar = {
+                Surface(
+                    color = c.surface,
                     contentColor = c.textPrimary,
                     tonalElevation = 0.dp,
                 ) {
-                    TopTab.entries.forEach { tab ->
-                        val selected = currentDestination?.hierarchy?.any { it.route == tab.route } == true
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = {
-                                navController.navigate(tab.route) {
-                                    popUpTo(TopTab.Home.route) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = { Icon(tab.icon, contentDescription = tab.label) },
-                            label = {
-                                Text(
-                                    tab.label,
-                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                                    maxLines = 1,
-                                    softWrap = false,
+                    Column {
+                        HorizontalDivider(color = c.borderSubtle, thickness = 1.dp)
+                        NavigationBar(
+                            containerColor = c.surface,
+                            contentColor = c.textPrimary,
+                            tonalElevation = 0.dp,
+                        ) {
+                            TopTab.entries.forEach { tab ->
+                                val selected = currentDestination?.hierarchy?.any { it.route == tab.route } == true
+                                val iconScale by animateFloatAsState(
+                                    targetValue = if (selected) 1.12f else 1.0f,
+                                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                                    label = "navIconScale",
                                 )
-                            },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = c.aiPurple,
-                                selectedTextColor = c.aiPurple,
-                                indicatorColor = c.aiPurpleBg,
-                                unselectedIconColor = c.textSecondary,
-                                unselectedTextColor = c.textSecondary,
-                            ),
-                        )
+                                NavigationBarItem(
+                                    selected = selected,
+                                    onClick = { navigateTab(tab) },
+                                    icon = {
+                                        Icon(
+                                            tab.icon,
+                                            contentDescription = tab.label,
+                                            modifier = Modifier.scale(iconScale),
+                                        )
+                                    },
+                                    label = {
+                                        Text(
+                                            tab.label,
+                                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                            maxLines = 1,
+                                            softWrap = false,
+                                        )
+                                    },
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = c.aiPurple,
+                                        selectedTextColor = c.aiPurple,
+                                        indicatorColor = c.aiPurpleBg,
+                                        unselectedIconColor = c.textSecondary,
+                                        unselectedTextColor = c.textSecondary,
+                                    ),
+                                )
+                            }
+                        }
                     }
                 }
-            }
-        }
-    ) { padding ->
-        ApexScreenBackdrop {
-            NavHost(
-                navController = navController,
-                startDestination = TopTab.Home.route,
-                modifier = Modifier.padding(padding),
+            },
+        ) { padding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
             ) {
-                composable(TopTab.Home.route) {
-                    val vm: HomeViewModel = hiltViewModel()
-                    HomeScreen(
-                        viewModel = vm,
-                        onOpenOnboarding = onOpenOnboarding,
-                        onNavigateWorkout = { navController.navigate(TopTab.Workout.route) },
-                        onOpenAiCoach = { showAiCoach = true },
-                    )
-                }
-                composable(TopTab.Workout.route) {
-                    WorkoutHubScreen()
-                }
-                composable(TopTab.Body3D.route) {
-                    MuscleIntelligenceScreen()
-                }
-                composable(TopTab.Progress.route) {
-                    ProgressScreen(onOpenAiCoach = { showAiCoach = true })
-                }
-                composable(TopTab.Profile.route) {
-                    val vm: ProfileViewModel = hiltViewModel()
-                    ProfileScreen(
-                        viewModel = vm,
-                        onEditOnboarding = onOpenOnboarding,
-                    )
+                NavHost(
+                    navController = navController,
+                    startDestination = TopTab.Home.route,
+                    enterTransition = { fadeIn(tween(200)) },
+                    exitTransition = { fadeOut(tween(150)) },
+                ) {
+                    composable(TopTab.Home.route) {
+                        val vm: HomeViewModel = hiltViewModel()
+                        HomeScreen(
+                            viewModel = vm,
+                            onOpenOnboarding = onOpenOnboarding,
+                            onNavigateWorkout = { navigateTab(TopTab.Workout) },
+                            onNavigateBody3D = { navigateTab(TopTab.Body3D) },
+                            onNavigateProfile = { navigateTab(TopTab.Profile) },
+                            onOpenAiCoach = { showAiCoach = true },
+                        )
+                    }
+                    composable(TopTab.Workout.route) {
+                        WorkoutHubScreen()
+                    }
+                    composable(TopTab.Body3D.route) {
+                        MuscleIntelligenceScreen()
+                    }
+                    composable(TopTab.Progress.route) {
+                        ProgressScreen(onOpenAiCoach = { showAiCoach = true })
+                    }
+                    composable(TopTab.Profile.route) {
+                        val vm: ProfileViewModel = hiltViewModel()
+                        ProfileScreen(
+                            viewModel = vm,
+                            onEditOnboarding = onOpenOnboarding,
+                        )
+                    }
                 }
             }
         }
     }
 
     if (showAiCoach) {
-        ModalBottomSheet(
+        androidx.compose.material3.ModalBottomSheet(
             onDismissRequest = { showAiCoach = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-            containerColor = MaterialTheme.colorScheme.surface,
-            contentColor = MaterialTheme.colorScheme.onSurface,
+            containerColor = c.surface,
+            contentColor = c.textPrimary,
+            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+            dragHandle = {
+                Surface(
+                    modifier = Modifier.padding(vertical = 10.dp),
+                    shape = RoundedCornerShape(999.dp),
+                    color = c.borderSubtle,
+                    border = BorderStroke(0.dp, Color.Transparent),
+                ) {
+                    Box(modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp))
+                }
+            },
         ) {
             AiCoachSheetContent(onClose = { showAiCoach = false })
         }

@@ -1,5 +1,6 @@
 package com.gymapp.feature.aicoach
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,13 +14,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -36,12 +36,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gymapp.core.designsystem.ApexCard
+import com.gymapp.core.designsystem.ApexPrimaryButton
+import com.gymapp.core.designsystem.ApexRadius
 import com.gymapp.core.designsystem.ApexStatusPill
 import com.gymapp.core.designsystem.ApexTheme
 import com.gymapp.core.designsystem.ApexTone
@@ -69,12 +71,21 @@ fun AiCoachSheetContent(
             Column {
                 ApexStatusPill(text = "AI WORKOUT INTELLIGENCE", tone = ApexTone.PURPLE)
                 Spacer(Modifier.height(4.dp))
-                Text("AI Fitness Coach", style = MaterialTheme.typography.headlineMedium)
+                Text("AI Fitness Coach", style = MaterialTheme.typography.headlineMedium, color = c.textPrimary)
             }
             IconButton(onClick = onClose) {
-                Icon(Icons.Default.Close, contentDescription = "Close AI Coach")
+                Icon(Icons.Default.Close, contentDescription = "Close AI Coach", tint = c.textSecondary)
             }
         }
+
+        val segColors = SegmentedButtonDefaults.colors(
+            activeContainerColor = c.aiPurple.copy(alpha = 0.16f),
+            activeContentColor = c.aiPurple,
+            inactiveContainerColor = c.surface,
+            inactiveContentColor = c.textSecondary,
+            activeBorderColor = c.aiPurple.copy(alpha = 0.45f),
+            inactiveBorderColor = c.borderSubtle,
+        )
 
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
             listOf("Coach Chat", "Smart Suggestions").forEachIndexed { idx, label ->
@@ -82,8 +93,9 @@ fun AiCoachSheetContent(
                     selected = tab == idx,
                     onClick = { tab = idx },
                     shape = SegmentedButtonDefaults.itemShape(index = idx, count = 2),
+                    colors = segColors,
                 ) {
-                    Text(label)
+                    Text(label, maxLines = 1)
                 }
             }
         }
@@ -116,7 +128,7 @@ fun AiCoachSheetContent(
                             Text(
                                 "Ask anything about your workouts, recovery windows, neglected muscles, progression, or equipment alternatives. Responses use only your verified backend telemetry.",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = c.textSecondary,
                             )
                         }
                     }
@@ -129,12 +141,12 @@ fun AiCoachSheetContent(
                             style = MaterialTheme.typography.labelMedium,
                             color = if (isUser) c.aiPurple else c.progressGreen,
                         )
-                        Text(msg.content, style = MaterialTheme.typography.bodyLarge)
+                        Text(msg.content, style = MaterialTheme.typography.bodyLarge, color = c.textPrimary)
                         if (msg.citations.isNotEmpty()) {
                             Text(
                                 "Refs: ${msg.citations.joinToString(" | ")}",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = c.textSecondary,
                             )
                         }
                     }
@@ -153,27 +165,33 @@ fun AiCoachSheetContent(
                     onValueChange = viewModel::updateInput,
                     label = { Text("Ask AI Coach...") },
                     singleLine = true,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(ApexRadius.Input),
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = { viewModel.sendMessage() }, enabled = !state.isSending) {
-                    if (state.isSending) CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
-                    else Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "Send", tint = c.aiPurple)
+                IconButton(
+                    onClick = { viewModel.sendMessage() },
+                    enabled = !state.isSending,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(if (!state.isSending) c.aiPurple else c.borderSubtle),
+                ) {
+                    if (state.isSending) {
+                        CircularProgressIndicator(strokeWidth = 2.dp, color = Color.White, modifier = Modifier.size(20.dp))
+                    } else {
+                        Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "Send", tint = Color.White)
+                    }
                 }
             }
         } else {
-            Button(
+            ApexPrimaryButton(
+                text = if (state.isGeneratingRec) "Analyzing History..." else "Generate Recovery-Aware Plan",
                 onClick = viewModel::generateRecommendation,
                 enabled = !state.isGeneratingRec,
-                shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = c.aiPurple, contentColor = Color.White),
+                isLoading = state.isGeneratingRec,
+                tone = ApexTone.PURPLE,
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(
-                    if (state.isGeneratingRec) "Analyzing History..." else "Generate Recovery-Aware Plan",
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
+            )
 
             LazyColumn(
                 modifier = Modifier.weight(1f),
@@ -189,8 +207,8 @@ fun AiCoachSheetContent(
                         ) {
                             ApexStatusPill(text = item.providerUsed.uppercase(), tone = ApexTone.PURPLE)
                         }
-                        Text(rec.headline, style = MaterialTheme.typography.titleMedium)
-                        Text(rec.summary, style = MaterialTheme.typography.bodyMedium)
+                        Text(rec.headline, style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
+                        Text(rec.summary, style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
                         if (rec.avoidMuscles.isNotEmpty()) {
                             ApexStatusPill(
                                 text = "Avoiding (Pain/Readiness): ${rec.avoidMuscles.joinToString(", ")}",

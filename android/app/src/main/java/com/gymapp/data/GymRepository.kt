@@ -52,6 +52,7 @@ import com.gymapp.data.remote.dto.WorkoutSplitCreateDto
 import com.gymapp.data.remote.dto.WorkoutSplitDto
 import com.gymapp.data.remote.dto.WorkoutSplitUpdateDto
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -179,19 +180,28 @@ class GymRepository @Inject constructor(
         location: String? = null,
         category: String? = null,
     ): List<ExerciseSummaryDto> {
-        val response = api.listExercises(
-            q = query?.takeIf { it.isNotBlank() },
-            muscleGroup = muscleGroup,
-            primaryMuscle = primaryMuscle,
-            equipment = equipment,
-            difficulty = difficulty,
-            location = location,
-            category = category,
-            limit = 100,
-        )
-        if (query.isNullOrBlank() && muscleGroup == null && equipment == null && difficulty == null && location == null && category == null) {
+        val collected = mutableListOf<ExerciseSummaryDto>()
+        var offset = 0
+        val pageSize = 100
+        while (true) {
+            val response = api.listExercises(
+                q = query?.takeIf { it.isNotBlank() },
+                muscleGroup = muscleGroup,
+                primaryMuscle = primaryMuscle,
+                equipment = equipment,
+                difficulty = difficulty,
+                location = location,
+                category = category,
+                limit = pageSize,
+                offset = offset,
+            )
+            collected += response.items
+            if (collected.size >= response.total || response.items.isEmpty()) break
+            offset += response.items.size
+        }
+        if (query.isNullOrBlank() && muscleGroup == null && primaryMuscle == null && equipment == null && difficulty == null && location == null && category == null) {
             planningDao.upsertExercises(
-                response.items.map {
+                collected.map {
                     CachedExerciseEntity(
                         id = it.id,
                         slug = it.slug,
@@ -211,7 +221,28 @@ class GymRepository @Inject constructor(
                 }
             )
         }
-        return response.items
+        return collected
+    }
+
+    suspend fun getCachedExercisesSnapshot(): List<ExerciseSummaryDto> {
+        return planningDao.observeExercises().firstOrNull().orEmpty().map { ce ->
+            ExerciseSummaryDto(
+                id = ce.id,
+                slug = ce.slug,
+                name = ce.name,
+                category = ce.category,
+                modality = ce.modality,
+                difficulty = ce.difficulty,
+                locationSupport = ce.locationSupport,
+                equipmentSlug = ce.equipmentSlug,
+                equipmentName = ce.equipmentName,
+                primaryMuscles = runCatching { json.decodeFromString<List<String>>(ce.primaryMusclesJson) }.getOrDefault(emptyList()),
+                secondaryMuscles = runCatching { json.decodeFromString<List<String>>(ce.secondaryMusclesJson) }.getOrDefault(emptyList()),
+                thumbnailUrl = ce.thumbnailUrl,
+                suggestedSets = ce.suggestedSets,
+                suggestedReps = ce.suggestedReps,
+            )
+        }
     }
 
     suspend fun getExerciseDetail(idOrSlug: String): ExerciseDetailDto = api.getExerciseDetail(idOrSlug)

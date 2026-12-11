@@ -15,12 +15,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -32,9 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -48,6 +44,9 @@ import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.LineData
 import com.github.mikephil.charting.data.LineDataSet
 import com.gymapp.core.designsystem.ApexCard
+import com.gymapp.core.designsystem.ApexIconBadgeButton
+import com.gymapp.core.designsystem.ApexLoadingView
+import com.gymapp.core.designsystem.ApexPrimaryButton
 import com.gymapp.core.designsystem.ApexSectionHeader
 import com.gymapp.core.designsystem.ApexStatusPill
 import com.gymapp.core.designsystem.ApexTheme
@@ -66,6 +65,7 @@ fun ProgressScreen(
     viewModel: ProgressViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val c = ApexTheme.colors
     var subTab by rememberSaveable { mutableIntStateOf(0) }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -74,10 +74,22 @@ fun ProgressScreen(
             subtitle = "Overload curves, symmetry logs, systemic fatigue & reports",
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
             trailing = {
-                OutlinedButton(onClick = viewModel::refresh, shape = RoundedCornerShape(12.dp)) {
-                    Text("Refresh", maxLines = 1, softWrap = false)
-                }
+                ApexIconBadgeButton(
+                    icon = Icons.Default.Refresh,
+                    contentDescription = "Refresh analytics",
+                    onClick = viewModel::refresh,
+                    isSpinning = state.isLoading,
+                )
             },
+        )
+
+        val segColors = SegmentedButtonDefaults.colors(
+            activeContainerColor = c.aiPurple.copy(alpha = 0.16f),
+            activeContentColor = c.aiPurple,
+            inactiveContainerColor = c.surface,
+            inactiveContentColor = c.textSecondary,
+            activeBorderColor = c.aiPurple.copy(alpha = 0.45f),
+            inactiveBorderColor = c.borderSubtle,
         )
 
         SingleChoiceSegmentedButtonRow(
@@ -90,6 +102,7 @@ fun ProgressScreen(
                     selected = subTab == idx,
                     onClick = { subTab = idx },
                     shape = SegmentedButtonDefaults.itemShape(index = idx, count = 4),
+                    colors = segColors,
                 ) {
                     Text(label, maxLines = 1, softWrap = false)
                 }
@@ -98,7 +111,7 @@ fun ProgressScreen(
 
         if (state.isLoading && state.progression == null && state.balance == null) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
+                ApexLoadingView(message = "Loading progress & analytics...")
             }
             return
         }
@@ -131,7 +144,7 @@ private fun OverloadTabContent(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text("Select Exercise", style = MaterialTheme.typography.titleMedium)
+            Text("Select Exercise", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
             Spacer(Modifier.height(6.dp))
             Row(
                 modifier = Modifier
@@ -163,8 +176,8 @@ private fun OverloadTabContent(
                         ApexStatusPill(text = prog.latestTrend.uppercase(), tone = trendTone)
                         Text("Consistency ${prog.consistencyPct}%", style = MaterialTheme.typography.labelMedium, color = c.aiPurple)
                     }
-                    Text(prog.exerciseName, style = MaterialTheme.typography.titleLarge)
-                    Text(prog.recommendationText, style = MaterialTheme.typography.bodyMedium)
+                    Text(prog.exerciseName, style = MaterialTheme.typography.titleLarge, color = c.textPrimary)
+                    Text(prog.recommendationText, style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
                     if (prog.suggestedNextWeightKg != null || prog.suggestedNextReps != null) {
                         Text(
                             "Conservative Next Target: ${prog.suggestedNextWeightKg ?: "—"} kg × ${prog.suggestedNextReps ?: "—"} reps",
@@ -178,7 +191,7 @@ private fun OverloadTabContent(
             if (prog.history.isNotEmpty()) {
                 item {
                     ApexCard(tone = ApexTone.NEUTRAL) {
-                        Text("Estimated 1RM Progression (kg)", style = MaterialTheme.typography.titleMedium)
+                        Text("Estimated 1RM Progression (kg)", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
                         Spacer(Modifier.height(6.dp))
                         ProgressionLineChart(points = prog.history)
                     }
@@ -237,14 +250,20 @@ private fun ProgressionLineChart(points: List<ProgressionPointDto>) {
                 fillDrawable = GradientDrawable(
                     GradientDrawable.Orientation.TOP_BOTTOM,
                     intArrayOf(
-                        AndroidColor.argb(110, 168, 85, 247),
-                        AndroidColor.argb(10, 168, 85, 247),
+                        AndroidColor.argb(105, AndroidColor.red(lineColor), AndroidColor.green(lineColor), AndroidColor.blue(lineColor)),
+                        AndroidColor.argb(8, AndroidColor.red(lineColor), AndroidColor.green(lineColor), AndroidColor.blue(lineColor)),
                     ),
                 )
                 valueTextColor = valueColor
             }
             chart.data = LineData(dataSet)
-            chart.invalidate()
+            val animKey = points.size to points.lastOrNull()?.estimated1rmKg
+            if (chart.tag != animKey) {
+                chart.tag = animKey
+                chart.animateY(450)
+            } else {
+                chart.invalidate()
+            }
         },
         modifier = Modifier
             .fillMaxWidth()
@@ -280,26 +299,30 @@ private fun BalanceTabContent(
                 Text(
                     text = balance.disclaimer,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = c.textSecondary,
                 )
             }
         }
 
-        item { Text("Antagonist Training Ratios", style = MaterialTheme.typography.titleMedium) }
+        item { Text("Antagonist Training Ratios", style = MaterialTheme.typography.titleMedium, color = c.textPrimary) }
         items(balance.antagonistRatios.size) { idx ->
             val r = balance.antagonistRatios[idx]
             ApexCard(tone = ApexTone.NEUTRAL) {
-                Text(r.pairName, style = MaterialTheme.typography.titleMedium)
-                Text(r.note, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(r.pairName, style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
+                Text(r.note, style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
             }
         }
 
-        item { Text("Unilateral Left vs Right Logs", style = MaterialTheme.typography.titleMedium) }
+        item { Text("Unilateral Left vs Right Logs", style = MaterialTheme.typography.titleMedium, color = c.textPrimary) }
         items(balance.unilateralDeltas.size) { idx ->
             val u = balance.unilateralDeltas[idx]
             ApexCard(tone = ApexTone.NEUTRAL) {
-                Text(u.regionName, style = MaterialTheme.typography.titleMedium)
-                Text("Left: ${u.leftVolumeKg.toInt()} kg (${u.leftSets} sets) • Right: ${u.rightVolumeKg.toInt()} kg (${u.rightSets} sets)")
+                Text(u.regionName, style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
+                Text(
+                    "Left: ${u.leftVolumeKg.toInt()} kg (${u.leftSets} sets) • Right: ${u.rightVolumeKg.toInt()} kg (${u.rightSets} sets)",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = c.textSecondary,
+                )
                 Text(u.note, style = MaterialTheme.typography.bodyMedium, color = c.aiPurple)
             }
         }
@@ -340,15 +363,16 @@ private fun TrainingLoadTabContent(load: TrainingLoadResponseDto?) {
                 Text(
                     "This Week: ${load.currentWeek.workoutCount} workouts • ${load.currentWeek.totalWorkingSets} working sets • ${load.currentWeek.totalVolumeKg.toInt()} kg • Consistency ${load.consistencyPct}%",
                     style = MaterialTheme.typography.bodyMedium,
+                    color = c.textPrimary,
                 )
-                Text(load.recommendation, style = MaterialTheme.typography.bodyMedium)
+                Text(load.recommendation, style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
             }
         }
 
         if (load.history.isNotEmpty()) {
             item {
                 ApexCard(tone = ApexTone.NEUTRAL) {
-                    Text("Weekly Training Volume (kg)", style = MaterialTheme.typography.titleMedium)
+                    Text("Weekly Training Volume (kg)", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
                     Spacer(Modifier.height(6.dp))
                     WeeklyVolumeBarChart(weeks = load.history, spikeDetected = load.spikeDetected)
                 }
@@ -356,7 +380,7 @@ private fun TrainingLoadTabContent(load: TrainingLoadResponseDto?) {
         }
 
         item {
-            Text(load.disclaimer, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(load.disclaimer, style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
         }
     }
 }
@@ -391,7 +415,13 @@ private fun WeeklyVolumeBarChart(weeks: List<WeeklyTrainingLoadDto>, spikeDetect
                 valueTextColor = valueColor
             }
             chart.data = BarData(dataSet)
-            chart.invalidate()
+            val animKey = weeks.size to weeks.lastOrNull()?.totalVolumeKg
+            if (chart.tag != animKey) {
+                chart.tag = animKey
+                chart.animateY(450)
+            } else {
+                chart.invalidate()
+            }
         },
         modifier = Modifier
             .fillMaxWidth()
@@ -429,20 +459,18 @@ private fun ReportsTabContent(
         item {
             ApexCard(tone = ApexTone.PURPLE) {
                 ApexStatusPill(text = "AI WORKOUT INTELLIGENCE", tone = ApexTone.PURPLE)
-                Text("Ask Your Coach About These Metrics", style = MaterialTheme.typography.titleMedium)
+                Text("Ask Your Coach About These Metrics", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
                 Text(
                     "Explore neglected muscles, recovery readiness, and next-session swaps grounded in your logged data.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = c.textSecondary,
                 )
-                Button(
+                ApexPrimaryButton(
+                    text = "Open AI Fitness Coach",
                     onClick = onOpenAiCoach,
-                    shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = c.aiPurple, contentColor = Color.White),
+                    tone = ApexTone.PURPLE,
                     modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text("Open AI Fitness Coach", fontWeight = FontWeight.SemiBold)
-                }
+                )
             }
         }
 
@@ -453,6 +481,7 @@ private fun ReportsTabContent(
                     Text(
                         "${weekly.completedWorkouts} workouts • ${weekly.totalSets} sets • ${weekly.totalRepetitions} reps • ${weekly.totalVolumeKg.toInt()} kg",
                         style = MaterialTheme.typography.bodyMedium,
+                        color = c.textPrimary,
                     )
                     Text(
                         "Weekly Target Adherence: ${weekly.consistencyPct}%",
@@ -469,9 +498,9 @@ private fun ReportsTabContent(
                         Text("Low-frequency: ${weekly.potentiallyNeglectedMuscles.joinToString(", ")}", style = MaterialTheme.typography.bodySmall, color = c.intensityRed)
                     }
                     if (weekly.strengthHighlights.isNotEmpty()) {
-                        Text("Strength Highlights:", style = MaterialTheme.typography.labelLarge)
+                        Text("Strength Highlights:", style = MaterialTheme.typography.labelLarge, color = c.textPrimary)
                         weekly.strengthHighlights.forEach { hl ->
-                            Text("• $hl", style = MaterialTheme.typography.bodySmall)
+                            Text("• $hl", style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
                         }
                     }
                 }
@@ -485,6 +514,7 @@ private fun ReportsTabContent(
                     Text(
                         "${monthly.completedWorkouts} workouts • ${monthly.totalVolumeKg.toInt()} kg total volume • ${monthly.personalRecordsCount} PRs",
                         style = MaterialTheme.typography.bodyMedium,
+                        color = c.textPrimary,
                     )
                     monthly.volumeChangePct?.let { delta ->
                         val sign = if (delta >= 0) "+" else ""
@@ -494,7 +524,7 @@ private fun ReportsTabContent(
                             color = if (delta >= 0) c.progressGreen else c.intensityRed,
                         )
                     }
-                    Text("Weekly Consistency: ${monthly.weeklyConsistencyPct}%", style = MaterialTheme.typography.bodyMedium)
+                    Text("Weekly Consistency: ${monthly.weeklyConsistencyPct}%", style = MaterialTheme.typography.bodyMedium, color = c.textPrimary)
                     if (monthly.personalRecordHighlights.isNotEmpty()) {
                         Text("Recent PRs:", style = MaterialTheme.typography.labelLarge, color = c.progressGreen)
                         monthly.personalRecordHighlights.forEach { pr ->
@@ -502,16 +532,16 @@ private fun ReportsTabContent(
                         }
                     }
                     if (monthly.exercisePerformanceTrends.isNotEmpty()) {
-                        Text("Exercise Trends:", style = MaterialTheme.typography.labelLarge)
+                        Text("Exercise Trends:", style = MaterialTheme.typography.labelLarge, color = c.textPrimary)
                         monthly.exercisePerformanceTrends.forEach { tr ->
-                            Text("• $tr", style = MaterialTheme.typography.bodySmall)
+                            Text("• $tr", style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
                         }
                     }
                     if (monthly.weightProgression.isNotEmpty()) {
                         Text(
                             "Body Weight Entries: ${monthly.weightProgression.size} (latest ${monthly.weightProgression.last().weightKg} kg)",
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = c.textSecondary,
                         )
                     }
                 }

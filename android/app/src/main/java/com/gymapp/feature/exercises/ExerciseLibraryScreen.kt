@@ -55,6 +55,10 @@ import coil.compose.AsyncImage
 import coil.decode.GifDecoder
 import coil.decode.ImageDecoderDecoder
 import com.gymapp.core.designsystem.ApexCard
+import com.gymapp.core.designsystem.ApexLoadingView
+import com.gymapp.core.designsystem.ApexPrimaryButton
+import com.gymapp.core.designsystem.ApexRadius
+import com.gymapp.core.designsystem.ApexSecondaryButton
 import com.gymapp.core.designsystem.ApexStatusPill
 import com.gymapp.core.designsystem.ApexTheme
 import com.gymapp.core.designsystem.ApexTone
@@ -66,6 +70,7 @@ import com.gymapp.data.remote.dto.ExerciseSummaryDto
 @Composable
 fun ExerciseLibraryScreen(viewModel: ExerciseViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val c = ApexTheme.colors
 
     Column(
         modifier = Modifier
@@ -134,11 +139,11 @@ fun ExerciseLibraryScreen(viewModel: ExerciseViewModel) {
 
         if (state.isLoading) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
+                ApexLoadingView(message = "Loading exercises...")
             }
         } else if (state.exercises.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("No exercises match the selected filters.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("No exercises match the selected filters.", color = c.textSecondary)
             }
         } else {
             LazyColumn(
@@ -158,7 +163,11 @@ fun ExerciseLibraryScreen(viewModel: ExerciseViewModel) {
 
     val detail = state.selectedDetail
     if (detail != null) {
-        ModalBottomSheet(onDismissRequest = viewModel::closeExerciseDetail) {
+        ModalBottomSheet(
+            onDismissRequest = viewModel::closeExerciseDetail,
+            containerColor = c.surface,
+            contentColor = c.textPrimary,
+        ) {
             ExerciseDetailSheet(
                 detail = detail,
                 alternatives = state.alternatives,
@@ -191,7 +200,7 @@ private fun ExerciseSummaryCard(
                     .clip(RoundedCornerShape(12.dp)),
             )
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(exercise.name, style = MaterialTheme.typography.titleMedium)
+                Text(exercise.name, style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
                 Text(
                     text = "Activates: ${exercise.primaryMuscles.joinToString(", ")}",
                     style = MaterialTheme.typography.bodySmall,
@@ -200,7 +209,7 @@ private fun ExerciseSummaryCard(
                 Text(
                     text = "${exercise.equipmentName ?: "Bodyweight"} • ${exercise.difficulty} • ${exercise.locationSupport} • ${exercise.suggestedSets}×${exercise.suggestedReps}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = c.textSecondary,
                 )
             }
         }
@@ -215,6 +224,7 @@ private fun ExerciseDetailSheet(
     onSelectAlternative: (String) -> Unit,
     onClose: () -> Unit,
 ) {
+    val c = ApexTheme.colors
     val context = LocalContext.current
     val gifLoader = remember(context) {
         ImageLoader.Builder(context)
@@ -237,22 +247,27 @@ private fun ExerciseDetailSheet(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(detail.name, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+            Text(
+                detail.name,
+                style = MaterialTheme.typography.headlineMedium,
+                color = c.textPrimary,
+                modifier = Modifier.weight(1f),
+            )
             IconButton(onClick = onClose) {
-                Icon(Icons.Default.Close, contentDescription = "Close")
+                Icon(Icons.Default.Close, contentDescription = "Close", tint = c.textSecondary)
             }
         }
 
         Text(
             "${detail.category} • ${detail.modality} • ${detail.difficulty} • ${detail.equipmentName ?: "Bodyweight"}",
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.primary,
+            color = c.aiPurple,
         )
-        Text(detail.description, style = MaterialTheme.typography.bodyLarge)
+        Text(detail.description, style = MaterialTheme.typography.bodyLarge, color = c.textPrimary)
 
         // Demonstration Media (supports MP4 via Media3 ExoPlayer and GIF/Images via Coil)
         if (detail.media.isNotEmpty()) {
-            Text("Demonstrations", style = MaterialTheme.typography.titleMedium)
+            Text("Demonstrations", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -271,10 +286,10 @@ private fun ExerciseDetailSheet(
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
                                     .size(width = 220.dp, height = 160.dp)
-                                    .clip(RoundedCornerShape(14.dp)),
+                                    .clip(RoundedCornerShape(ApexRadius.CardCompact)),
                             )
                             if (m.caption != null) {
-                                Text(m.caption, style = MaterialTheme.typography.labelMedium)
+                                Text(m.caption, style = MaterialTheme.typography.labelMedium, color = c.textSecondary)
                             }
                         }
                     }
@@ -282,7 +297,7 @@ private fun ExerciseDetailSheet(
             }
         }
 
-        Text("Target Muscles", style = MaterialTheme.typography.titleMedium)
+        Text("Target Muscles", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
         val distinctTargets = detail.muscleTargets.distinctBy { "${it.muscleGroupSlug}:${it.role}" }
         distinctTargets.forEach { t ->
             AssistChip(
@@ -308,24 +323,29 @@ private fun ExerciseDetailSheet(
         Text(
             "Suggested: ${detail.suggestedSets} sets × ${detail.suggestedReps} reps • Source: $licenseLine",
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = c.textSecondary,
         )
 
-        OutlinedButton(onClick = onFindAlternatives, modifier = Modifier.fillMaxWidth()) {
-            Text("Find Smart Alternatives")
-        }
+        ApexSecondaryButton(
+            text = "Find Smart Alternatives",
+            onClick = onFindAlternatives,
+            modifier = Modifier.fillMaxWidth(),
+        )
 
         if (alternatives != null) {
             ApexStatusPill(text = "SMART REPLACEMENTS", tone = ApexTone.PURPLE)
-            Text(alternatives.disclaimer, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(alternatives.disclaimer, style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
             alternatives.alternatives.forEach { alt ->
                 ApexCard(tone = ApexTone.PURPLE) {
-                    Text("${alt.name} (${alt.equipmentName ?: "Bodyweight"})", style = MaterialTheme.typography.titleMedium)
-                    Text(alt.whySuitable, style = MaterialTheme.typography.bodyMedium, color = ApexTheme.colors.progressGreen)
-                    Text("Differences: ${alt.biomechanicalDifferences}", style = MaterialTheme.typography.bodySmall)
-                    Button(onClick = { onSelectAlternative(alt.exerciseId) }, shape = RoundedCornerShape(12.dp)) {
-                        Text("View Exercise")
-                    }
+                    Text("${alt.name} (${alt.equipmentName ?: "Bodyweight"})", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
+                    Text(alt.whySuitable, style = MaterialTheme.typography.bodyMedium, color = c.progressGreen)
+                    Text("Differences: ${alt.biomechanicalDifferences}", style = MaterialTheme.typography.bodySmall, color = c.textSecondary)
+                    ApexPrimaryButton(
+                        text = "View Exercise",
+                        onClick = { onSelectAlternative(alt.exerciseId) },
+                        tone = ApexTone.PURPLE,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
             }
         }
@@ -335,14 +355,16 @@ private fun ExerciseDetailSheet(
 
 @Composable
 private fun GuidanceSection(title: String, body: String) {
+    val c = ApexTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(title, style = MaterialTheme.typography.titleMedium)
-        Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(title, style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
+        Text(body, style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
     }
 }
 
 @Composable
 private fun Mp4DemoPlayer(url: String) {
+    val c = ApexTheme.colors
     val context = LocalContext.current
     val player = remember(url) {
         ExoPlayer.Builder(context).build().apply {
