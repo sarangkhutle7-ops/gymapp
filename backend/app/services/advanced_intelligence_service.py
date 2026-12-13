@@ -7,7 +7,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
 from fastapi import HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.engines.balance_engine import (
@@ -531,7 +531,9 @@ def get_exercise_alternatives(
     max_difficulty: str | None = None,
 ) -> ExerciseAlternativesResponse:
     all_exercises = db.scalars(
-        select(Exercise).options(
+        select(Exercise)
+        .where(or_(Exercise.created_by_user_id.is_(None), Exercise.created_by_user_id == user_id))
+        .options(
             selectinload(Exercise.equipment),
             selectinload(Exercise.media),
             selectinload(Exercise.muscle_mappings)

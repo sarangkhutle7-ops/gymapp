@@ -288,6 +288,28 @@ class MuscleIntelligenceViewModel @Inject constructor(
         }
     }
 
+    fun refreshSilentIfLoaded() {
+        val stNow = _uiState.value
+        if (stNow.muscleMap == null || stNow.isLoading) return
+        val p = stNow.period
+        viewModelScope.launch {
+            runCatching {
+                val map = repo.getMuscleMap(p)
+                val rec = repo.getMuscleRecovery()
+                map to rec
+            }.onSuccess { (map, rec) ->
+                _uiState.update { st ->
+                    val updated = st.copy(muscleMap = map, recovery = rec)
+                    updated.copy(selectedSummary = buildSelectedSummary(updated))
+                }
+            }
+            stNow.selectedGroupSlug?.let { slug ->
+                val target = CanonicalAnatomyCatalog.resolveLeafSlugs(slug).firstOrNull() ?: slug
+                loadExercisesForMuscleGroup(target)
+            }
+        }
+    }
+
     private fun loadExercisesForMuscleGroup(muscleGroupSlug: String) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoadingExercises = true) }

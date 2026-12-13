@@ -69,6 +69,7 @@ import com.gymapp.core.designsystem.ApexTone
 import com.gymapp.data.remote.dto.ExerciseSummaryDto
 import com.gymapp.data.remote.dto.MuscleGroupDto
 import com.gymapp.data.remote.dto.WorkoutSplitDto
+import com.gymapp.feature.exercises.CustomExerciseSheet
 import com.gymapp.feature.exercises.ExerciseLibraryScreen
 import com.gymapp.feature.exercises.ExerciseViewModel
 import com.gymapp.feature.exercises.SearchableExercisePickerDialog
@@ -86,8 +87,10 @@ fun WorkoutHubScreen(
     val sp = ApexTheme.spacing
 
     LaunchedEffect(selectedSegment) {
-        if (selectedSegment == 0 && trackerViewModel.uiState.value.activeWorkout == null) {
-            trackerViewModel.refreshAll()
+        when (selectedSegment) {
+            0 -> if (trackerViewModel.uiState.value.activeWorkout == null) trackerViewModel.refreshAll()
+            1 -> splitViewModel.refresh()
+            2 -> exerciseViewModel.reloadCatalogSilent()
         }
     }
 
@@ -235,9 +238,21 @@ private fun SplitPlannerContent(viewModel: SplitPlannerViewModel) {
                 onToggleRest = viewModel::toggleRestDay,
                 onToggleMuscle = viewModel::toggleDayMuscle,
                 onToggleExercise = viewModel::toggleDayExercise,
+                onOpenCustomForDay = viewModel::openCustomExerciseForDay,
                 onSave = viewModel::saveDraft,
             )
         }
+    }
+
+    if (state.showCustomExerciseForDay != null) {
+        CustomExerciseSheet(
+            muscles = state.muscles,
+            equipmentOptions = state.equipmentOptions,
+            isSaving = state.isSavingCustomExercise,
+            errorMessage = state.customExerciseError,
+            onSave = viewModel::createCustomExerciseForDay,
+            onDismiss = viewModel::closeCustomExerciseForDay,
+        )
     }
 }
 
@@ -330,6 +345,7 @@ private fun CustomSplitBuilderSheet(
     onToggleRest: (Int) -> Unit,
     onToggleMuscle: (Int, String) -> Unit,
     onToggleExercise: (Int, String) -> Unit,
+    onOpenCustomForDay: (Int) -> Unit,
     onSave: () -> Unit,
 ) {
     val c = ApexTheme.colors
@@ -475,6 +491,10 @@ private fun CustomSplitBuilderSheet(
             selectedIds = targetDay.exerciseIds.toSet(),
             multiSelect = true,
             onToggleExercise = { ex -> onToggleExercise(targetIdx, ex.id) },
+            onRequestCreateCustom = {
+                pickerDayIndex = null
+                onOpenCustomForDay(targetIdx)
+            },
             onDismiss = { pickerDayIndex = null },
         )
     }

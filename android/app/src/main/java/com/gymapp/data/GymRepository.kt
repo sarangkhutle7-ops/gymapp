@@ -22,6 +22,7 @@ import com.gymapp.data.remote.dto.BodyMeasurementDto
 import com.gymapp.data.remote.dto.ConflictDetailPayload
 import com.gymapp.data.remote.dto.ConflictEnvelopeDto
 import com.gymapp.data.remote.dto.CurrentWorkoutPlanDto
+import com.gymapp.data.remote.dto.CustomExerciseCreateDto
 import com.gymapp.data.remote.dto.DashboardSummaryDto
 import com.gymapp.data.remote.dto.EquipmentDto
 import com.gymapp.data.remote.dto.ExerciseAlternativesResponseDto
@@ -246,6 +247,21 @@ class GymRepository @Inject constructor(
     }
 
     suspend fun getExerciseDetail(idOrSlug: String): ExerciseDetailDto = api.getExerciseDetail(idOrSlug)
+
+    suspend fun createCustomExercise(payload: CustomExerciseCreateDto): ExerciseDetailDto {
+        val created = api.createCustomExercise(payload)
+        runCatching { searchExercises() }
+        return created
+    }
+
+    suspend fun deleteCustomExercise(exerciseId: String) {
+        val res = api.deleteCustomExercise(exerciseId)
+        if (!res.isSuccessful) {
+            throw retrofit2.HttpException(res)
+        }
+        planningDao.deleteExerciseById(exerciseId)
+        runCatching { searchExercises() }
+    }
 
     suspend fun listWorkoutSplits(): List<WorkoutSplitDto> = api.listWorkoutSplits()
 

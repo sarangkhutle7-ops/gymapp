@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.engines.recovery_engine import compute_dynamic_recovery_state
@@ -154,7 +154,9 @@ def build_user_ai_context(db: Session, user_id: uuid.UUID) -> dict:
 
     # Filter exercise catalog by user's location & equipment for grounded suggestions
     all_exercises = db.scalars(
-        select(Exercise).options(
+        select(Exercise)
+        .where(or_(Exercise.created_by_user_id.is_(None), Exercise.created_by_user_id == user_id))
+        .options(
             selectinload(Exercise.equipment),
             selectinload(Exercise.muscle_mappings)
             .selectinload(ExerciseMuscleMapping.individual_muscle)

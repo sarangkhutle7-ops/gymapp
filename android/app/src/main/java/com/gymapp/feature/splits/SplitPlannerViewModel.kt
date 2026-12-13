@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.gymapp.core.network.ApiErrorParser
 import com.gymapp.data.GymRepository
 import com.gymapp.data.remote.dto.CurrentWorkoutPlanDto
+import com.gymapp.data.remote.dto.CustomExerciseCreateDto
+import com.gymapp.data.remote.dto.EquipmentDto
 import com.gymapp.data.remote.dto.ExerciseSummaryDto
 import com.gymapp.data.remote.dto.MuscleGroupDto
 import com.gymapp.data.remote.dto.ScheduledExerciseInputDto
@@ -43,8 +45,12 @@ data class SplitPlannerUiState(
     val currentPlan: CurrentWorkoutPlanDto? = null,
     val allSplits: List<WorkoutSplitDto> = emptyList(),
     val muscles: List<MuscleGroupDto> = emptyList(),
+    val equipmentOptions: List<EquipmentDto> = emptyList(),
     val exercises: List<ExerciseSummaryDto> = emptyList(),
     val builderDraft: SplitBuilderDraft? = null,
+    val showCustomExerciseForDay: Int? = null,
+    val isSavingCustomExercise: Boolean = false,
+    val customExerciseError: String? = null,
     val isSaving: Boolean = false,
     val errorMessage: String? = null,
 )
@@ -67,6 +73,7 @@ class SplitPlannerViewModel @Inject constructor(
             val exercisesResult = runCatching { repo.searchExercises() }
             val exercises = exercisesResult.getOrElse { repo.getCachedExercisesSnapshot() }
             val muscles = runCatching { repo.listMuscles() }.getOrDefault(emptyList())
+            val equipment = runCatching { repo.listEquipment() }.getOrDefault(emptyList())
 
             runCatching {
                 val plan = repo.getCurrentWorkoutPlan()
@@ -79,6 +86,7 @@ class SplitPlannerViewModel @Inject constructor(
                         currentPlan = plan,
                         allSplits = splits,
                         muscles = muscles.ifEmpty { it.muscles },
+                        equipmentOptions = equipment.ifEmpty { it.equipmentOptions },
                         exercises = exercises.ifEmpty { it.exercises },
                     )
                 }
@@ -87,6 +95,7 @@ class SplitPlannerViewModel @Inject constructor(
                     it.copy(
                         isLoading = false,
                         muscles = muscles.ifEmpty { it.muscles },
+                        equipmentOptions = equipment.ifEmpty { it.equipmentOptions },
                         exercises = exercises.ifEmpty { it.exercises },
                         errorMessage = ApiErrorParser.toUserMessage(err, "Unable to load workout splits"),
                     )
@@ -231,6 +240,52 @@ class SplitPlannerViewModel @Inject constructor(
                 } else d
             }
             st.copy(builderDraft = draft.copy(days = updated))
+        }
+    }
+
+    fun openCustomExerciseForDay(dayIndex: Int) {
+        _uiState.update { it.copy(showCustomExerciseForDay = dayIndex, customExerciseError = null) }
+    }
+
+    fun closeCustomExerciseForDay() {
+        _uiState.update { it.copy(showCustomExerciseForDay = null, customExerciseError = null) }
+    }
+
+    fun createCustomExerciseForDay(payload: CustomExerciseCreateDto) {
+        val targetDay = _uiState.value.showCustomExerciseForDay ?: return
+        viewModelScope.launch {
+            _uiState.update { it.copy(isSavingCustomExercise = true, customExerciseError = null) }
+            runCatching { repo.createCustomExercise(payload) }
+                .onSuccess { created ->
+                    val updatedCatalog = runCatching { repo.searchExercises() }
+                        .getOrDefault(_uiState.value.exercises)
+                    _uiState.update { st ->
+                        val draft = st.builderDraft
+                        val nextDraft = if (draft != null) {
+                            val updatedDays = draft.days.mapIndexed { idx, d ->
+                                if (idx == targetDay && created.id !in d.exerciseIds) {
+                                    d.copy(exerciseIds = d.exerciseIds + created.id)
+                                } else d
+                            }
+                            draft.copy(days = updatedDays)
+                        } else null
+                        st.copy(
+                            exercises = updatedCatalog.ifEmpty { st.exercises },
+                            builderDraft = nextDraft,
+                            isSavingCustomExercise = false,
+                            showCustomExerciseForDay = null,
+                            customExerciseError = null,
+                        )
+                    }
+                }
+                .onFailure { err ->
+                    _uiState.update {
+                        it.copy(
+                            isSavingCustomExercise = false,
+                            customExerciseError = ApiErrorParser.toUserMessage(err, "Unable to save custom exercise"),
+                        )
+                    }
+                }
         }
     }
 

@@ -140,7 +140,15 @@ def _populate_split_days(db: Session, split: WorkoutSplit, days_input: list[Work
 
     all_ex_ids = {ex.exercise_id for d in days_input for ex in d.exercises}
     ex_map = (
-        {ex.id: ex for ex in db.scalars(select(Exercise).where(Exercise.id.in_(all_ex_ids))).all()}
+        {
+            ex.id: ex
+            for ex in db.scalars(
+                select(Exercise).where(
+                    Exercise.id.in_(all_ex_ids),
+                    or_(Exercise.created_by_user_id.is_(None), Exercise.created_by_user_id == split.user_id),
+                )
+            ).all()
+        }
         if all_ex_ids
         else {}
     )

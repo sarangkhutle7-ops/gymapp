@@ -86,6 +86,7 @@ class ExerciseSummaryRead(BaseModel):
     thumbnail_url: str | None
     suggested_sets: str
     suggested_reps: str
+    is_custom: bool = False
 
 
 class ExerciseListResponse(BaseModel):
@@ -117,6 +118,26 @@ class ExerciseDetailRead(BaseModel):
     license_spdx: str
     muscle_targets: list[ExerciseMuscleTargetRead]
     media: list[ExerciseMediaRead]
+    is_custom: bool = False
+
+
+class CustomExerciseCreate(BaseModel):
+    name: str = Field(min_length=2, max_length=160)
+    description: str = Field(default="", max_length=2000)
+    category: Literal["compound", "isolation", "cardio", "mobility", "core"] = "compound"
+    modality: Literal["weighted", "bodyweight", "unilateral", "assisted", "timed", "distance"] = "weighted"
+    difficulty: Literal["beginner", "intermediate", "advanced"] = "intermediate"
+    location_support: Literal["gym", "home", "both"] = "both"
+    equipment_slug: str | None = Field(default=None, max_length=64)
+    suggested_sets: str = Field(default="3-4", min_length=1, max_length=32)
+    suggested_reps: str = Field(default="8-12", min_length=1, max_length=32)
+    primary_muscle_slugs: list[str] = Field(min_length=1, max_length=16)
+    secondary_muscle_slugs: list[str] = Field(default_factory=list, max_length=16)
+    starting_position: str | None = Field(default=None, max_length=1000)
+    movement_technique: str | None = Field(default=None, max_length=2000)
+    breathing_instructions: str | None = Field(default=None, max_length=500)
+    common_mistakes: list[str] = Field(default_factory=list, max_length=10)
+    safety_considerations: str | None = Field(default=None, max_length=1000)
 
 
 class ScheduledExerciseInput(BaseModel):

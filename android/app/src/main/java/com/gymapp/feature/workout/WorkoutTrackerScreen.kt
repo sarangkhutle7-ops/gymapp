@@ -67,6 +67,7 @@ import com.gymapp.core.designsystem.ApexStatusPill
 import com.gymapp.core.designsystem.ApexTheme
 import com.gymapp.core.designsystem.ApexTone
 import com.gymapp.data.remote.dto.WorkoutSessionDto
+import com.gymapp.feature.exercises.CustomExerciseSheet
 import com.gymapp.feature.exercises.SearchableExercisePickerDialog
 import kotlinx.coroutines.delay
 
@@ -265,7 +266,22 @@ fun WorkoutTrackerScreen(viewModel: WorkoutTrackerViewModel) {
                 viewModel.addExerciseToActive(ex)
                 showExercisePicker = false
             },
+            onRequestCreateCustom = {
+                showExercisePicker = false
+                viewModel.openCustomCreator()
+            },
             onDismiss = { showExercisePicker = false },
+        )
+    }
+
+    if (state.showCustomCreator) {
+        CustomExerciseSheet(
+            muscles = state.muscles,
+            equipmentOptions = state.equipmentOptions,
+            isSaving = state.isSavingCustom,
+            errorMessage = state.customError,
+            onSave = viewModel::createCustomExerciseAndAddToActive,
+            onDismiss = viewModel::closeCustomCreator,
         )
     }
 

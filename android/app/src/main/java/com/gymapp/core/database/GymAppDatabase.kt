@@ -109,6 +109,9 @@ interface PlanningCacheDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertExercises(items: List<CachedExerciseEntity>)
 
+    @Query("DELETE FROM cached_exercises WHERE id = :id")
+    suspend fun deleteExerciseById(id: String)
+
     @Query("SELECT * FROM cached_current_plan WHERE id = 'current' LIMIT 1")
     fun observeCurrentPlan(): Flow<CachedCurrentPlanEntity?>
 

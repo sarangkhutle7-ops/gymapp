@@ -19,26 +19,27 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -65,6 +66,9 @@ import com.gymapp.core.designsystem.ApexTone
 import com.gymapp.data.remote.dto.ExerciseAlternativesResponseDto
 import com.gymapp.data.remote.dto.ExerciseDetailDto
 import com.gymapp.data.remote.dto.ExerciseSummaryDto
+import com.gymapp.feature.intelligence.AnatomyCameraView
+import com.gymapp.feature.intelligence.AnatomyWebView3D
+import com.gymapp.feature.intelligence.BilateralSideFilter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -84,17 +88,30 @@ fun ExerciseLibraryScreen(viewModel: ExerciseViewModel) {
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
             label = { Text("Search exercises by name or description") },
             singleLine = true,
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(ApexRadius.Input),
             modifier = Modifier.fillMaxWidth(),
         )
 
-        // Location & Difficulty quick filters
+        ApexPrimaryButton(
+            text = "Create Custom Exercise (3D Mapped)",
+            onClick = viewModel::openCustomCreator,
+            icon = Icons.Default.Add,
+            tone = ApexTone.PURPLE,
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        // Location, Custom, & Difficulty quick filters
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            FilterChip(
+                selected = state.customOnlyFilter,
+                onClick = viewModel::toggleCustomOnly,
+                label = { Text("My Custom") },
+            )
             listOf("gym" to "Gym", "home" to "Home").forEach { (key, label) ->
                 FilterChip(
                     selected = state.selectedLocation == key,
@@ -143,7 +160,18 @@ fun ExerciseLibraryScreen(viewModel: ExerciseViewModel) {
             }
         } else if (state.exercises.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("No exercises match the selected filters.", color = c.textSecondary)
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Text("No exercises match the selected filters.", color = c.textSecondary)
+                    ApexSecondaryButton(
+                        text = "Add as Custom Exercise",
+                        onClick = viewModel::openCustomCreator,
+                        icon = Icons.Default.Add,
+                        tone = ApexTone.PURPLE,
+                    )
+                }
             }
         } else {
             LazyColumn(
@@ -171,11 +199,29 @@ fun ExerciseLibraryScreen(viewModel: ExerciseViewModel) {
             ExerciseDetailSheet(
                 detail = detail,
                 alternatives = state.alternatives,
+                isDeleting = state.isDeletingCustom,
+                deleteError = state.deleteError,
                 onFindAlternatives = { viewModel.loadAlternatives(detail.id) },
                 onSelectAlternative = { altId -> viewModel.openExerciseDetail(altId) },
+                onDeleteCustom = { viewModel.deleteCustomExercise(detail.id) },
                 onClose = viewModel::closeExerciseDetail,
             )
         }
+    }
+
+    if (state.showCustomCreator) {
+        CustomExerciseSheet(
+            muscles = state.muscles,
+            equipmentOptions = state.equipmentOptions,
+            isSaving = state.isSavingCustom,
+            errorMessage = state.customError,
+            onSave = { payload ->
+                viewModel.createCustomExercise(payload) { created ->
+                    viewModel.openExerciseDetail(created.id)
+                }
+            },
+            onDismiss = viewModel::closeCustomCreator,
+        )
     }
 }
 
@@ -200,7 +246,20 @@ private fun ExerciseSummaryCard(
                     .clip(RoundedCornerShape(12.dp)),
             )
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(exercise.name, style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        exercise.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = c.textPrimary,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    if (exercise.isCustom) {
+                        ApexStatusPill(text = "CUSTOM", tone = ApexTone.PURPLE)
+                    }
+                }
                 Text(
                     text = "Activates: ${exercise.primaryMuscles.joinToString(", ")}",
                     style = MaterialTheme.typography.bodySmall,
@@ -220,8 +279,11 @@ private fun ExerciseSummaryCard(
 private fun ExerciseDetailSheet(
     detail: ExerciseDetailDto,
     alternatives: ExerciseAlternativesResponseDto?,
+    isDeleting: Boolean,
+    deleteError: String?,
     onFindAlternatives: () -> Unit,
     onSelectAlternative: (String) -> Unit,
+    onDeleteCustom: () -> Unit,
     onClose: () -> Unit,
 ) {
     val c = ApexTheme.colors
@@ -247,12 +309,16 @@ private fun ExerciseDetailSheet(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                detail.name,
-                style = MaterialTheme.typography.headlineMedium,
-                color = c.textPrimary,
-                modifier = Modifier.weight(1f),
-            )
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (detail.isCustom) {
+                    ApexStatusPill(text = "CUSTOM EXERCISE", tone = ApexTone.PURPLE)
+                }
+                Text(
+                    detail.name,
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = c.textPrimary,
+                )
+            }
             IconButton(onClick = onClose) {
                 Icon(Icons.Default.Close, contentDescription = "Close", tint = c.textSecondary)
             }
@@ -297,7 +363,7 @@ private fun ExerciseDetailSheet(
             }
         }
 
-        Text("Target Muscles", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
+        Text("Target Muscles (3D Highlight)", style = MaterialTheme.typography.titleMedium, color = c.textPrimary)
         val distinctTargets = detail.muscleTargets.distinctBy { "${it.muscleGroupSlug}:${it.role}" }
         distinctTargets.forEach { t ->
             AssistChip(
@@ -306,6 +372,63 @@ private fun ExerciseDetailSheet(
                     Text("${t.muscleGroupName} (${t.role} • weight ${t.contributionWeight})")
                 },
             )
+        }
+
+        if (distinctTargets.isNotEmpty()) {
+            var previewView by remember { mutableStateOf(AnatomyCameraView.FRONT) }
+            val primaryTargetSlugs = remember(detail.id) {
+                detail.muscleTargets.filter { it.role == "primary" }.map { it.muscleGroupSlug }.toSet()
+            }
+            val secondaryTargetSlugs = remember(detail.id) {
+                detail.muscleTargets.filter { it.role != "primary" }.map { it.muscleGroupSlug }.toSet()
+            }
+            val previewNodes = remember(detail.id) {
+                buildPreviewMuscleNodes(primaryTargetSlugs, secondaryTargetSlugs)
+            }
+            val segColors = SegmentedButtonDefaults.colors(
+                activeContainerColor = c.aiPurple.copy(alpha = 0.16f),
+                activeContentColor = c.aiPurple,
+                inactiveContainerColor = c.surface,
+                inactiveContentColor = c.textSecondary,
+                activeBorderColor = c.aiPurple.copy(alpha = 0.45f),
+                inactiveBorderColor = c.borderSubtle,
+            )
+            ApexCard(tone = ApexTone.NEUTRAL) {
+                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                    listOf(
+                        AnatomyCameraView.FRONT to "Front",
+                        AnatomyCameraView.BACK to "Back",
+                    ).forEachIndexed { idx, (view, label) ->
+                        SegmentedButton(
+                            selected = previewView == view,
+                            onClick = { previewView = view },
+                            shape = SegmentedButtonDefaults.itemShape(index = idx, count = 2),
+                            colors = segColors,
+                        ) {
+                            Text(label, maxLines = 1)
+                        }
+                    }
+                }
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(190.dp),
+                ) {
+                    AnatomyWebView3D(
+                        isDarkTheme = c.isDark,
+                        cameraView = previewView,
+                        selectedGroupSlug = null,
+                        selectedSide = BilateralSideFilter.BOTH,
+                        selectedMeshName = null,
+                        muscleNodes = previewNodes,
+                        onModelReady = {},
+                        onMeshTapped = {},
+                        onSelectionCleared = {},
+                        onViewerError = {},
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+            }
         }
 
         GuidanceSection("Starting Position", detail.startingPosition)
@@ -331,6 +454,19 @@ private fun ExerciseDetailSheet(
             onClick = onFindAlternatives,
             modifier = Modifier.fillMaxWidth(),
         )
+
+        if (detail.isCustom) {
+            if (deleteError != null) {
+                Text(deleteError, style = MaterialTheme.typography.bodySmall, color = c.intensityRed)
+            }
+            ApexSecondaryButton(
+                text = if (isDeleting) "Deleting..." else "Delete Custom Exercise",
+                onClick = onDeleteCustom,
+                enabled = !isDeleting,
+                tone = ApexTone.RED,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
 
         if (alternatives != null) {
             ApexStatusPill(text = "SMART REPLACEMENTS", tone = ApexTone.PURPLE)

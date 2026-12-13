@@ -7,7 +7,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 from fastapi import HTTPException, status
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.engines.workout_metrics import SetMetricsInput, compute_set_metrics
@@ -144,7 +144,10 @@ def _apply_exercises(
             ex.id: ex
             for ex in db.scalars(
                 select(Exercise)
-                .where(Exercise.id.in_(ex_ids))
+                .where(
+                    Exercise.id.in_(ex_ids),
+                    or_(Exercise.created_by_user_id.is_(None), Exercise.created_by_user_id == session.user_id),
+                )
                 .options(
                     selectinload(Exercise.muscle_mappings)
                     .selectinload(ExerciseMuscleMapping.individual_muscle)

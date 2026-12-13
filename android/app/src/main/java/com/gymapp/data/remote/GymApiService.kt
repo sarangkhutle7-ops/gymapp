@@ -7,6 +7,7 @@ import com.gymapp.data.remote.dto.AiRecommendationRequestDto
 import com.gymapp.data.remote.dto.BodyMeasurementCreateDto
 import com.gymapp.data.remote.dto.BodyMeasurementDto
 import com.gymapp.data.remote.dto.CurrentWorkoutPlanDto
+import com.gymapp.data.remote.dto.CustomExerciseCreateDto
 import com.gymapp.data.remote.dto.DashboardSummaryDto
 import com.gymapp.data.remote.dto.EquipmentDto
 import com.gymapp.data.remote.dto.ExerciseAlternativesResponseDto
@@ -97,6 +98,12 @@ interface GymApiService {
 
     @GET("api/v1/exercises/{id}")
     suspend fun getExerciseDetail(@Path("id") idOrSlug: String): ExerciseDetailDto
+
+    @POST("api/v1/exercises")
+    suspend fun createCustomExercise(@Body body: CustomExerciseCreateDto): ExerciseDetailDto
+
+    @DELETE("api/v1/exercises/{id}")
+    suspend fun deleteCustomExercise(@Path("id") exerciseId: String): Response<Unit>
 
     @GET("api/v1/workout-splits")
     suspend fun listWorkoutSplits(): List<WorkoutSplitDto>

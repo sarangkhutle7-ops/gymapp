@@ -59,3 +59,13 @@ def get_current_user(
             detail="User account is inactive or unavailable",
         )
     return user
+
+
+def get_optional_current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
+) -> User | None:
+    """Resolve authenticated user when a Bearer token is supplied; return None for anonymous requests."""
+    if credentials is None or credentials.scheme.lower() != "bearer":
+        return None
+    return get_current_user(credentials=credentials, db=db)

@@ -8,6 +8,8 @@ import com.gymapp.data.LocalWorkoutDraftPayload
 import com.gymapp.data.WorkoutSyncResult
 import com.gymapp.data.remote.dto.ConflictDetailPayload
 import com.gymapp.data.remote.dto.CurrentWorkoutPlanDto
+import com.gymapp.data.remote.dto.CustomExerciseCreateDto
+import com.gymapp.data.remote.dto.EquipmentDto
 import com.gymapp.data.remote.dto.ExerciseAlternativeDto
 import com.gymapp.data.remote.dto.ExerciseAlternativesResponseDto
 import com.gymapp.data.remote.dto.ExerciseSummaryDto
@@ -71,7 +73,11 @@ data class WorkoutTrackerUiState(
     val currentPlan: CurrentWorkoutPlanDto? = null,
     val exerciseCatalog: List<ExerciseSummaryDto> = emptyList(),
     val muscles: List<MuscleGroupDto> = emptyList(),
+    val equipmentOptions: List<EquipmentDto> = emptyList(),
     val activeWorkout: ActiveWorkoutUi? = null,
+    val showCustomCreator: Boolean = false,
+    val isSavingCustom: Boolean = false,
+    val customError: String? = null,
     val restRemainingSec: Int = 0,
     val history: List<WorkoutSessionDto> = emptyList(),
     val personalRecords: List<PersonalRecordDto> = emptyList(),
@@ -160,6 +166,7 @@ class WorkoutTrackerViewModel @Inject constructor(
             val autoSynced = runCatching { repo.syncPendingWorkouts() }.getOrDefault(0)
             val catalog = runCatching { repo.searchExercises() }.getOrElse { repo.getCachedExercisesSnapshot() }
             val muscles = runCatching { repo.listMuscles() }.getOrDefault(emptyList())
+            val equipment = runCatching { repo.listEquipment() }.getOrDefault(emptyList())
 
             runCatching {
                 val plan = repo.getCurrentWorkoutPlan()
@@ -173,6 +180,7 @@ class WorkoutTrackerViewModel @Inject constructor(
                         currentPlan = plan,
                         exerciseCatalog = catalog.ifEmpty { it.exerciseCatalog },
                         muscles = muscles.ifEmpty { it.muscles },
+                        equipmentOptions = equipment.ifEmpty { it.equipmentOptions },
                         history = history,
                         personalRecords = prs,
                         statusBanner = if (autoSynced > 0) "Synced $autoSynced offline workout(s) to cloud." else it.statusBanner,
@@ -188,6 +196,7 @@ class WorkoutTrackerViewModel @Inject constructor(
                         currentPlan = it.currentPlan ?: cachedPlan,
                         exerciseCatalog = it.exerciseCatalog.ifEmpty { catalog },
                         muscles = muscles.ifEmpty { it.muscles },
+                        equipmentOptions = equipment.ifEmpty { it.equipmentOptions },
                         statusBanner = "Offline mode: ${ApiErrorParser.toUserMessage(err)}",
                     )
                 }
@@ -264,6 +273,59 @@ class WorkoutTrackerViewModel @Inject constructor(
             },
         )
         _uiState.update { it.copy(activeWorkout = active, statusBanner = "Editing session rev ${session.revision}") }
+    }
+
+    fun openCustomCreator() {
+        _uiState.update { it.copy(showCustomCreator = true, customError = null) }
+    }
+
+    fun closeCustomCreator() {
+        _uiState.update { it.copy(showCustomCreator = false, customError = null) }
+    }
+
+    fun createCustomExerciseAndAddToActive(payload: CustomExerciseCreateDto) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isSavingCustom = true, customError = null) }
+            runCatching { repo.createCustomExercise(payload) }
+                .onSuccess { created ->
+                    val updatedCatalog = runCatching { repo.searchExercises() }
+                        .getOrDefault(_uiState.value.exerciseCatalog)
+                    val summary = ExerciseSummaryDto(
+                        id = created.id,
+                        slug = created.slug,
+                        name = created.name,
+                        category = created.category,
+                        modality = created.modality,
+                        difficulty = created.difficulty,
+                        locationSupport = created.locationSupport,
+                        equipmentSlug = created.equipmentSlug,
+                        equipmentName = created.equipmentName,
+                        primaryMuscles = created.muscleTargets.filter { it.role == "primary" }.map { it.muscleGroupName }.distinct(),
+                        secondaryMuscles = created.muscleTargets.filter { it.role == "secondary" }.map { it.muscleGroupName }.distinct(),
+                        thumbnailUrl = created.media.firstOrNull()?.url,
+                        suggestedSets = created.suggestedSets,
+                        suggestedReps = created.suggestedReps,
+                        isCustom = true,
+                    )
+                    _uiState.update {
+                        it.copy(
+                            exerciseCatalog = updatedCatalog.ifEmpty { it.exerciseCatalog },
+                            isSavingCustom = false,
+                            showCustomCreator = false,
+                            customError = null,
+                        )
+                    }
+                    addExerciseToActive(summary)
+                }
+                .onFailure { err ->
+                    _uiState.update {
+                        it.copy(
+                            isSavingCustom = false,
+                            customError = ApiErrorParser.toUserMessage(err, "Unable to save custom exercise"),
+                        )
+                    }
+                }
+        }
     }
 
     fun addExerciseToActive(exercise: ExerciseSummaryDto) {

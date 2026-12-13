@@ -62,6 +62,7 @@ data class ExerciseSummaryDto(
     @SerialName("thumbnail_url") val thumbnailUrl: String? = null,
     @SerialName("suggested_sets") val suggestedSets: String,
     @SerialName("suggested_reps") val suggestedReps: String,
+    @SerialName("is_custom") val isCustom: Boolean = false,
 )
 
 @Serializable
@@ -95,6 +96,26 @@ data class ExerciseDetailDto(
     @SerialName("license_spdx") val licenseSpdx: String,
     @SerialName("muscle_targets") val muscleTargets: List<ExerciseMuscleTargetDto> = emptyList(),
     val media: List<ExerciseMediaDto> = emptyList(),
+    @SerialName("is_custom") val isCustom: Boolean = false,
+)
+
+@Serializable
+data class CustomExerciseCreateDto(
+    val name: String,
+    val description: String = "",
+    val category: String = "compound",
+    val modality: String = "weighted",
+    val difficulty: String = "intermediate",
+    @SerialName("location_support") val locationSupport: String = "both",
+    @SerialName("equipment_slug") val equipmentSlug: String? = null,
+    @SerialName("suggested_sets") val suggestedSets: String = "3-4",
+    @SerialName("suggested_reps") val suggestedReps: String = "8-12",
+    @SerialName("primary_muscle_slugs") val primaryMuscleSlugs: List<String>,
+    @SerialName("secondary_muscle_slugs") val secondaryMuscleSlugs: List<String> = emptyList(),
+    @SerialName("starting_position") val startingPosition: String? = null,
+    @SerialName("movement_technique") val movementTechnique: String? = null,
+    @SerialName("breathing_instructions") val breathingInstructions: String? = null,
+    @SerialName("safety_considerations") val safetyConsiderations: String? = null,
 )
 
 @Serializable

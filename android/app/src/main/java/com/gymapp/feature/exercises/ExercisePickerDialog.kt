@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
@@ -39,6 +40,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.gymapp.core.designsystem.ApexCard
+import com.gymapp.core.designsystem.ApexSecondaryButton
+import com.gymapp.core.designsystem.ApexStatusPill
 import com.gymapp.core.designsystem.ApexTheme
 import com.gymapp.core.designsystem.ApexTone
 import com.gymapp.data.remote.dto.ExerciseSummaryDto
@@ -57,6 +60,7 @@ fun SearchableExercisePickerDialog(
     selectedIds: Set<String> = emptySet(),
     multiSelect: Boolean,
     onToggleExercise: (ExerciseSummaryDto) -> Unit,
+    onRequestCreateCustom: (() -> Unit)? = null,
     onDismiss: () -> Unit,
 ) {
     val c = ApexTheme.colors
@@ -187,10 +191,23 @@ fun SearchableExercisePickerDialog(
                             .heightIn(min = 140.dp),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(
-                            "No library exercises match your filters.",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text(
+                                "No library exercises match your filters.",
+                                color = c.textSecondary,
+                            )
+                            if (onRequestCreateCustom != null) {
+                                ApexSecondaryButton(
+                                    text = "Create Custom Exercise",
+                                    onClick = onRequestCreateCustom,
+                                    icon = Icons.Default.Add,
+                                    tone = ApexTone.PURPLE,
+                                )
+                            }
+                        }
                     }
                 } else {
                     LazyColumn(
@@ -224,11 +241,21 @@ fun SearchableExercisePickerDialog(
                                         modifier = Modifier.weight(1f),
                                         verticalArrangement = Arrangement.spacedBy(2.dp),
                                     ) {
-                                        Text(
-                                            text = ex.name,
-                                            style = MaterialTheme.typography.titleSmall,
-                                            fontWeight = FontWeight.SemiBold,
-                                        )
+                                        Row(
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                        ) {
+                                            Text(
+                                                text = ex.name,
+                                                style = MaterialTheme.typography.titleSmall,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = c.textPrimary,
+                                                modifier = Modifier.weight(1f, fill = false),
+                                            )
+                                            if (ex.isCustom) {
+                                                ApexStatusPill(text = "CUSTOM", tone = ApexTone.PURPLE)
+                                            }
+                                        }
                                         if (ex.primaryMuscles.isNotEmpty()) {
                                             Text(
                                                 text = "Primary: ${ex.primaryMuscles.joinToString(", ")}",
@@ -239,7 +266,7 @@ fun SearchableExercisePickerDialog(
                                         Text(
                                             text = "${ex.equipmentName ?: "Bodyweight"} • ${ex.locationSupport} • ${ex.modality}",
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            color = c.textSecondary,
                                         )
                                     }
                                 }
@@ -249,6 +276,13 @@ fun SearchableExercisePickerDialog(
                 }
             }
         },
+        dismissButton = if (onRequestCreateCustom != null) {
+            {
+                TextButton(onClick = onRequestCreateCustom) {
+                    Text("+ New Custom", color = c.aiPurple)
+                }
+            }
+        } else null,
         confirmButton = {
             if (multiSelect) {
                 Button(

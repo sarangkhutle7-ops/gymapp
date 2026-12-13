@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gymapp.core.network.ApiErrorParser
 import com.gymapp.data.GymRepository
+import com.gymapp.data.remote.dto.CustomExerciseCreateDto
 import com.gymapp.data.remote.dto.EquipmentDto
 import com.gymapp.data.remote.dto.ExerciseAlternativesResponseDto
 import com.gymapp.data.remote.dto.ExerciseDetailDto
@@ -27,11 +28,17 @@ data class ExerciseLibraryUiState(
     val selectedLocation: String? = null,
     val selectedDifficulty: String? = null,
     val selectedEquipmentSlug: String? = null,
+    val customOnlyFilter: Boolean = false,
     val muscles: List<MuscleGroupDto> = emptyList(),
     val equipmentOptions: List<EquipmentDto> = emptyList(),
     val exercises: List<ExerciseSummaryDto> = emptyList(),
     val selectedDetail: ExerciseDetailDto? = null,
     val alternatives: ExerciseAlternativesResponseDto? = null,
+    val showCustomCreator: Boolean = false,
+    val isSavingCustom: Boolean = false,
+    val customError: String? = null,
+    val isDeletingCustom: Boolean = false,
+    val deleteError: String? = null,
     val isLoading: Boolean = true,
     val isLoadingDetail: Boolean = false,
     val errorMessage: String? = null,
@@ -91,6 +98,74 @@ class ExerciseViewModel @Inject constructor(
         launchSearch()
     }
 
+    fun toggleCustomOnly() {
+        _uiState.update { it.copy(customOnlyFilter = !it.customOnlyFilter) }
+        launchSearch()
+    }
+
+    fun openCustomCreator() {
+        _uiState.update { it.copy(showCustomCreator = true, customError = null) }
+    }
+
+    fun closeCustomCreator() {
+        _uiState.update { it.copy(showCustomCreator = false, customError = null) }
+    }
+
+    fun createCustomExercise(
+        payload: CustomExerciseCreateDto,
+        onCreated: (ExerciseDetailDto) -> Unit = {},
+    ) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isSavingCustom = true, customError = null) }
+            runCatching { repo.createCustomExercise(payload) }
+                .onSuccess { created ->
+                    _uiState.update { it.copy(isSavingCustom = false, showCustomCreator = false, customError = null) }
+                    executeSearch()
+                    onCreated(created)
+                }
+                .onFailure { err ->
+                    _uiState.update {
+                        it.copy(
+                            isSavingCustom = false,
+                            customError = ApiErrorParser.toUserMessage(err, "Unable to save custom exercise"),
+                        )
+                    }
+                }
+        }
+    }
+
+    fun deleteCustomExercise(exerciseId: String) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isDeletingCustom = true, deleteError = null) }
+            runCatching { repo.deleteCustomExercise(exerciseId) }
+                .onSuccess {
+                    _uiState.update {
+                        it.copy(
+                            isDeletingCustom = false,
+                            selectedDetail = null,
+                            alternatives = null,
+                            deleteError = null,
+                        )
+                    }
+                    executeSearch()
+                }
+                .onFailure { err ->
+                    _uiState.update {
+                        it.copy(
+                            isDeletingCustom = false,
+                            deleteError = ApiErrorParser.toUserMessage(err, "Unable to delete custom exercise"),
+                        )
+                    }
+                }
+        }
+    }
+
+    fun reloadCatalogSilent() {
+        viewModelScope.launch {
+            executeSearch()
+        }
+    }
+
     private fun launchSearch() {
         searchJob?.cancel()
         searchJob = viewModelScope.launch { executeSearch() }
@@ -108,7 +183,8 @@ class ExerciseViewModel @Inject constructor(
                 location = st.selectedLocation,
             )
         }.onSuccess { list ->
-            _uiState.update { it.copy(isLoading = false, exercises = list) }
+            val filtered = if (st.customOnlyFilter) list.filter { it.isCustom } else list
+            _uiState.update { it.copy(isLoading = false, exercises = filtered) }
         }.onFailure { err ->
             val cached = repo.getCachedExercisesSnapshot()
             _uiState.update {
@@ -123,7 +199,7 @@ class ExerciseViewModel @Inject constructor(
 
     fun openExerciseDetail(idOrSlug: String) {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoadingDetail = true, alternatives = null, errorMessage = null) }
+            _uiState.update { it.copy(isLoadingDetail = true, alternatives = null, errorMessage = null, deleteError = null) }
             runCatching { repo.getExerciseDetail(idOrSlug) }
                 .onSuccess { detail ->
                     _uiState.update { it.copy(isLoadingDetail = false, selectedDetail = detail) }
@@ -143,6 +219,6 @@ class ExerciseViewModel @Inject constructor(
     }
 
     fun closeExerciseDetail() {
-        _uiState.update { it.copy(selectedDetail = null, alternatives = null) }
+        _uiState.update { it.copy(selectedDetail = null, alternatives = null, deleteError = null) }
     }
 }
