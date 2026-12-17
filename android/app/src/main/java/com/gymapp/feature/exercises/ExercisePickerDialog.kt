@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.gymapp.core.designsystem.ApexCard
+import com.gymapp.core.designsystem.ApexLoadingView
 import com.gymapp.core.designsystem.ApexSecondaryButton
 import com.gymapp.core.designsystem.ApexStatusPill
 import com.gymapp.core.designsystem.ApexTheme
@@ -59,6 +60,7 @@ fun SearchableExercisePickerDialog(
     dayTargetMuscleNames: Set<String> = emptySet(),
     selectedIds: Set<String> = emptySet(),
     multiSelect: Boolean,
+    isLoadingCatalog: Boolean = false,
     onToggleExercise: (ExerciseSummaryDto) -> Unit,
     onRequestCreateCustom: (() -> Unit)? = null,
     onDismiss: () -> Unit,
@@ -184,7 +186,16 @@ fun SearchableExercisePickerDialog(
 
                 HorizontalDivider(color = c.borderSubtle)
 
-                if (filteredExercises.isEmpty()) {
+                if (isLoadingCatalog && exercises.isEmpty()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 180.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        ApexLoadingView(message = "Loading full exercise library...")
+                    }
+                } else if (filteredExercises.isEmpty()) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()

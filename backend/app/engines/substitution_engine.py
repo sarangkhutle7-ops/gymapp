@@ -84,8 +84,10 @@ def rank_exercise_alternatives(
         if not shared_primary and sim < 0.45:
             continue
 
-        # Bonus for matching primary muscle group directly
-        score = round(min(1.0, sim + (0.12 if shared_primary else 0.0)), 3)
+        # Bonus for matching primary muscle group, matching movement category, and curated biomechanical pairs
+        category_bonus = 0.03 if cand.category == original.category else 0.0
+        curated_bonus = 0.08 if (curated_notes and cand.exercise_id in curated_notes) else 0.0
+        score = round(min(1.0, sim + (0.12 if shared_primary else 0.0) + category_bonus + curated_bonus), 3)
         target_str = ", ".join(shared_primary) if shared_primary else "overlapping muscle fibers"
         why = (
             f"Matches {target_str} using {cand.equipment_name or 'bodyweight'} "

@@ -26,9 +26,12 @@ DEFAULT_EQUIPMENT: list[tuple[str, str, str, str]] = [
     ("leg_curl_ext", "Leg Extension / Curl Machine", "machines", "gym"),
     ("smith_machine", "Smith Machine", "machines", "gym"),
     ("pec_deck", "Pec Deck / Fly Machine", "machines", "gym"),
+    ("machine", "Weight Machine", "machines", "gym"),
     ("resistance_bands", "Resistance Bands", "accessories", "home"),
     ("suspension_trainer", "Suspension Trainer (TRX)", "accessories", "home"),
     ("medicine_ball", "Medicine Ball", "accessories", "both"),
+    ("exercise_ball", "Exercise Ball", "accessories", "both"),
+    ("foam_roller", "Foam Roller", "accessories", "both"),
 ]
 
 

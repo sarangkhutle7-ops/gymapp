@@ -206,7 +206,7 @@ def list_exercises(
     location: str | None = Query(default=None),
     category: str | None = Query(default=None),
     custom_only: bool = Query(default=False),
-    limit: int = Query(default=50, ge=1, le=100),
+    limit: int = Query(default=50, ge=1, le=1000),
     offset: int = Query(default=0, ge=0),
     db: Session = Depends(get_db),
     current_user: User | None = Depends(get_optional_current_user),

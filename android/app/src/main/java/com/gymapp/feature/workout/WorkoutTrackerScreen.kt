@@ -262,6 +262,7 @@ fun WorkoutTrackerScreen(viewModel: WorkoutTrackerViewModel) {
             exercises = state.exerciseCatalog,
             muscles = state.muscles,
             multiSelect = false,
+            isLoadingCatalog = state.isLoading,
             onToggleExercise = { ex ->
                 viewModel.addExerciseToActive(ex)
                 showExercisePicker = false

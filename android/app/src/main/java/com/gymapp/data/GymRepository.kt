@@ -183,7 +183,7 @@ class GymRepository @Inject constructor(
     ): List<ExerciseSummaryDto> {
         val collected = mutableListOf<ExerciseSummaryDto>()
         var offset = 0
-        val pageSize = 100
+        val pageSize = 1000
         while (true) {
             val response = api.listExercises(
                 q = query?.takeIf { it.isNotBlank() },

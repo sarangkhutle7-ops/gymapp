@@ -200,6 +200,14 @@ private fun SplitPlannerContent(viewModel: SplitPlannerViewModel) {
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
+                        Spacer(Modifier.height(6.dp))
+                        ApexSecondaryButton(
+                            text = "Edit / Add Exercises to Active Split",
+                            onClick = { viewModel.openEditBuilder(active) },
+                            tone = ApexTone.PURPLE,
+                            icon = Icons.Default.Edit,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                     }
                 }
             }
@@ -229,7 +237,9 @@ private fun SplitPlannerContent(viewModel: SplitPlannerViewModel) {
                 draft = draft,
                 muscles = state.muscles,
                 exercises = state.exercises,
+                isLoadingCatalog = state.isLoading,
                 isSaving = state.isSaving,
+                errorMessage = state.errorMessage,
                 onNameChange = viewModel::updateDraftName,
                 onAddDay = viewModel::addDayToDraft,
                 onRemoveDay = viewModel::removeDay,
@@ -319,7 +329,7 @@ private fun SplitCard(
                 )
             }
             ApexSecondaryButton(
-                text = if (split.isTemplate) "Customize Copy" else "Edit Split",
+                text = if (split.isTemplate) "Customize & Add Exercises" else "Edit / Add Exercises",
                 onClick = onCustomize,
                 tone = ApexTone.PURPLE,
                 icon = Icons.Default.Edit,
@@ -336,7 +346,9 @@ private fun CustomSplitBuilderSheet(
     draft: SplitBuilderDraft,
     muscles: List<MuscleGroupDto>,
     exercises: List<ExerciseSummaryDto>,
+    isLoadingCatalog: Boolean,
     isSaving: Boolean,
+    errorMessage: String?,
     onNameChange: (String) -> Unit,
     onAddDay: () -> Unit,
     onRemoveDay: (Int) -> Unit,
@@ -465,6 +477,11 @@ private fun CustomSplitBuilderSheet(
         }
 
         HorizontalDivider(color = c.borderSubtle)
+        if (errorMessage != null) {
+            ApexCard(tone = ApexTone.RED) {
+                Text(errorMessage, color = c.intensityRed, style = MaterialTheme.typography.bodySmall)
+            }
+        }
         ApexPrimaryButton(
             text = if (isSaving) "Saving & Validating..." else "Save & Activate Split",
             onClick = onSave,
@@ -490,6 +507,7 @@ private fun CustomSplitBuilderSheet(
             dayTargetMuscleNames = targetMuscleNames,
             selectedIds = targetDay.exerciseIds.toSet(),
             multiSelect = true,
+            isLoadingCatalog = isLoadingCatalog,
             onToggleExercise = { ex -> onToggleExercise(targetIdx, ex.id) },
             onRequestCreateCustom = {
                 pickerDayIndex = null

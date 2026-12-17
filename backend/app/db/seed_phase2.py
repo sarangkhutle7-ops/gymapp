@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import json
+from pathlib import Path
+import uuid
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -1198,6 +1201,103 @@ def seed_phase2_catalog(db: Session) -> dict[str, int]:
 
         existing_exercises[ex.slug] = ex
         counts["exercises"] += 1
+
+    # 3b. Seed full public-domain free-exercise-db catalog (835 additional exercises) in fast batches
+    catalog_path = Path(__file__).with_name("free_exercise_db_catalog.json")
+    if catalog_path.exists():
+        with catalog_path.open("r", encoding="utf-8") as fh:
+            full_catalog: list[dict] = json.load(fh)
+
+        batch_exercises: list[Exercise] = []
+        batch_media: list[ExerciseMedia] = []
+        batch_mappings: list[ExerciseMuscleMapping] = []
+
+        for item in full_catalog:
+            if item["slug"] in existing_exercises:
+                continue
+
+            ex_id = uuid.uuid4()
+            eq_slug = item.get("equipment_slug")
+            eq = eq_by_slug.get(eq_slug) if eq_slug else None
+
+            ex = Exercise(
+                id=ex_id,
+                slug=item["slug"],
+                name=item["name"],
+                description=item["description"],
+                category=item["category"],
+                modality=item["modality"],
+                difficulty=item["difficulty"],
+                location_support=item["location_support"],
+                equipment_id=eq.id if eq else None,
+                starting_position=item["starting_position"],
+                movement_technique=item["movement_technique"],
+                breathing_instructions="Inhale on the lowering/eccentric phase; exhale smoothly through exertion.",
+                common_mistakes_json=[
+                    "Using excessive momentum instead of controlled tempo",
+                    "Cutting range of motion short under heavy load",
+                ],
+                safety_considerations="Maintain neutral posture and select a load that preserves clean technique.",
+                suggested_sets="3-4",
+                suggested_reps="8-12",
+                source_name="free-exercise-db",
+                license_spdx="Unlicense",
+            )
+            batch_exercises.append(ex)
+            existing_exercises[ex.slug] = ex
+
+            for idx, rel_img in enumerate(item.get("images", [])[:2]):
+                url = f"{FREE_EX_DB_BASE}/{rel_img}"
+                if url in used_media_urls:
+                    continue
+                used_media_urls.add(url)
+                batch_media.append(
+                    ExerciseMedia(
+                        exercise_id=ex_id,
+                        media_type="image",
+                        url=url,
+                        caption="Starting position" if idx == 0 else "Peak / end position",
+                        display_order=idx,
+                        source_name="free-exercise-db",
+                        license_spdx="Unlicense",
+                        attribution_text=FREE_EX_DB_ATTR,
+                        verified_at=now,
+                    )
+                )
+
+            seen_indiv: set[uuid.UUID] = set()
+            for group_key, role, weight in item.get("muscles", []):
+                left_key = f"{group_key}_left"
+                right_key = f"{group_key}_right"
+                if left_key in indiv_by_slug and right_key in indiv_by_slug:
+                    targets = [indiv_by_slug[left_key], indiv_by_slug[right_key]]
+                elif group_key in indiv_by_slug:
+                    targets = [indiv_by_slug[group_key]]
+                else:
+                    targets = []
+
+                for target in targets:
+                    if target.id in seen_indiv:
+                        continue
+                    seen_indiv.add(target.id)
+                    batch_mappings.append(
+                        ExerciseMuscleMapping(
+                            exercise_id=ex_id,
+                            individual_muscle_id=target.id,
+                            role=role,
+                            contribution_weight=float(weight),
+                        )
+                    )
+
+            counts["exercises"] += 1
+
+        if batch_exercises:
+            db.add_all(batch_exercises)
+            db.flush()
+        if batch_media:
+            db.add_all(batch_media)
+        if batch_mappings:
+            db.add_all(batch_mappings)
 
     # 4. Predefined system workout split templates
     existing_templates = set(

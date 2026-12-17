@@ -133,7 +133,7 @@ class SplitPlannerViewModel @Inject constructor(
     }
 
     fun openNewBuilder() {
-        _uiState.update { it.copy(builderDraft = SplitBuilderDraft()) }
+        _uiState.update { it.copy(builderDraft = SplitBuilderDraft(), errorMessage = null) }
         if (_uiState.value.exercises.isEmpty()) refresh()
     }
 
@@ -151,12 +151,12 @@ class SplitPlannerViewModel @Inject constructor(
                 )
             },
         )
-        _uiState.update { it.copy(builderDraft = draft) }
+        _uiState.update { it.copy(builderDraft = draft, errorMessage = null) }
         if (_uiState.value.exercises.isEmpty()) refresh()
     }
 
     fun closeBuilder() {
-        _uiState.update { it.copy(builderDraft = null) }
+        _uiState.update { it.copy(builderDraft = null, errorMessage = null) }
     }
 
     fun updateDraftName(name: String) {
@@ -291,7 +291,10 @@ class SplitPlannerViewModel @Inject constructor(
 
     fun saveDraft() {
         val draft = _uiState.value.builderDraft ?: return
-        if (draft.name.isBlank()) return
+        if (draft.name.isBlank()) {
+            _uiState.update { it.copy(errorMessage = "Please enter a split name before saving.") }
+            return
+        }
         val dayInputs = draft.days.mapIndexed { idx, d ->
             WorkoutDayInputDto(
                 dayOrder = idx + 1,
